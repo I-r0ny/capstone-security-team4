@@ -11,7 +11,14 @@ menu = st.sidebar.radio(
 
 st.write(f"현재 선택된 메뉴 : {menu}")
 
-# 샘플 목록 데이터 임의 설정
+# 요약 지표 임의 설정 및 위치 확인
+st.subheader("탐지 현황 요약")
+col1, col2, col3 = st.columns(3)
+col1.metric(label="전체 탐지 건수", value="2건", delta="+1건")
+col2.metric(label="High 위험도", value="1건", delta="0")
+col3.metric(label="Medium 위험도", value="1건", delta="+1건")
+
+# 샘플 목록 데이터 임의 설정 및 위치 확인
 st.subheader("최근 탐지된 악성 도메인 샘플 목록")
 data = {
 	"탐지 시간" : ["2026-10-05 20:00", "2026-10-05 20:10"],
