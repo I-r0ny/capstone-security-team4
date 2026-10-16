@@ -14,33 +14,48 @@ if menu == "실시간 트래픽 모니터링":
 	st.title("지역 네트워크 악성 도메인 및 트래픽 실시간 탐지 대시보드")
 	st.write("현재 선택된 메뉴 : 실시간 트래픽 모니터링")
 
+	dns_df = pd.read_csv("dns_logs.csv")
+
+	total_dns = len(dns_df)
+	noerror_count = len(dns_df[dns_df['response_code'] == 'NOERROR'])
+	nxdomain_count = len(dns_df[dns_df['response_code'] == 'NXDOMAIN'])
+
+	# 위험도 관련 탐지 추가 예정
 	st.subheader("탐지 현황 요약")
 	col1, col2, col3, col4 = st.columns(4)
-	col1.metric(label="High 위험도", value="1건", delta="0")
-	col2.metric(label="Medium 위험도", value="1건", delta="+1건")
-	col3.metric(label="Low 위험도", value="0건", delta="0")
-	col4.metric(label="전체 탐지 건수", value="2건", delta="+1건")
+	col1.metric(label="전체 DNS 로그", value=f"{total_dns}건")
+	col2.metric(label="정상 응답 (NOERROR)", value=f"{noerror_count}건")
+	col3.metric(label="도메인 없음 (NXDOMAIN)", value=f"{nxdomain_count}건")
+	col4.metric(label="탐지 상태", value="정상 작동중", delta="Live")
 
-	st.subheader("최근 탐지된 악성 도메인 샘플 목록")
-	sample_data = {
-		"detection_time" : ["2026-10-05 20:00", "2026-10-05 20:10"],
-		"domain_address" : ["malicious-site.com", "fake-login.net"],
-		"risk_level" : ["High", "medium"]
-	}
-	st.dataframe(pd.DataFrame(sample_data))
+	st.subheader("실시간 DNS 탐지 로그 목록")
+	st.success("DNS 로그 CSV 데이터 연동 성공")
+	st.dataframe(dns_df, use_container_width=True)
 
 # 악성 도메인 차단
 elif menu == "악성 도메인 차단 목록":
-	st.title("악성 도메인 차단 목록 관리")
+	st.title("악성 도메인 차단 목록 및 트래픽 관리")
 	st.write("현재 선택된 메뉴 : 악성 도메인 차단 목록")
-	st.info("로그 데이터 기반의 차단된 도메인 리스트 출력 예정")
 
-	block_data = {
-		"차단 시간" : ["2026-10-05 19:30"],
-		"차단된 도메인" : ["bad-block-site.com"],
-		"사유" : ["악성코드 유포"]
-	}
-	st.dataframe(pd.DataFrame(block_data))
+	try:
+		flow_df = pd.read_csv("flow_logs.csv")
+
+		total_flows = len(flow_df)
+		tcp_count = len(flow_df[flow_df['protocol'] == 'TCP'])
+		udp_count = len(flow_df[flow_df['protocol'] == 'UDP'])
+
+		st.subheader("트래픽 흐름 요약")
+		col1, col2, col3 = st.columns(3)
+		col1.metric(label="전체 플로우 수", value=f"{total_flows}건")
+		col2.metric(label="TCP 프로토콜", value=f"{tcp_count}건")
+		col3.metric(label="UDP 프로토콜", value=f"{udp_count}건")
+
+		st.subheader("네트워크 플로우 상세 로그")
+		st.success("flow 로그 CSV 데이터 연동 성공")
+		st.dataframe(flow_df, use_container_width=True)
+
+	except FileNotFoundError:
+		st.error("로그 파일 탐색 실패")
 
 # 시스템 로그 분석
 elif menu == "시스템 로그 분석":
