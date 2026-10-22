@@ -30,12 +30,29 @@ if menu == "실시간 트래픽 모니터링":
 
 	st.divider()
 
+	st.subheader("DNS 로그 검색 및 필터링")
+	filter_col1, filter_col2 = st.columns(2)
+
+	with filter_col1:
+		search_domain = st.text_input("도메인 이름(query_name) 검색", "")
+	with filter_col2:
+		response_options = ["전체"] + list(dns_df['response_code'].unique())
+		selected_response = st.selectbox("응답 코드 필터", response_options)
+
+	filtered_dns_df = dns_df.copy()
+	if search_domain:
+		filtered_dns_df = filtered_dns_df[filtered_dns_df['query_name'].str.contains(search_domain, case=False, na=False)]
+	if selected_response != "전체":
+		filtered_dns_df = filtered_dns_df[filtered_dns_df['response_code'] == selected_response]
+
+	st.divider()
+
 	left_col, right_col = st.columns([1.2, 1])
 	
 	with left_col:
 		st.subheader("실시간 DNS 탐지 로그 목록")
 		st.success("DNS 로그 CSV 데이터 연동 성공")
-		st.dataframe(dns_df, use_container_width=True)
+		st.dataframe(filtered_dns_df, use_container_width=True)
 
 	with right_col:
 		st.subheader("응답 코드 분포 차트")
@@ -62,12 +79,22 @@ elif menu == "악성 도메인 차단 목록":
 
 		st.divider()
 
+		st.subheader("네트워크 플로우 필터링")
+		proto_options = ["전체"] + list(flow_df['protocol'].unique())
+		selected_proto = st.selectbox("프로토콜 필터", proto_options)
+
+		filtered_flow_df = flow_df.copy()
+		if selected_proto != "전체":
+			filtered_flow_df = filtered_flow_df[filtered_flow_df['protocol'] == selected_proto]
+
+		st.divider()
+
 		left_col, right_col = st.columns([1.2, 1])
 
 		with left_col:
-			st.subheader("네트워크 플로우 상세 로그")
-			st.success("flow 로그 CSV 데이터 연동 성공")
-			st.dataframe(flow_df, use_container_width=True)
+			st.subheader(f"네트워크 플로우 상세 로그 (검색 결과: {len(filtered_flow_df)}건)")
+			st.success("flow 로그 CSV 데이터 연동 및 필터 적용 성공")
+			st.dataframe(filtered_flow_df, use_container_width=True)
 
 		with right_col:
 			st.subheader("프로토콜별 트래픽 분포 차트")
