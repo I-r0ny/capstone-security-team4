@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+import os
 
 st.set_page_config(page_title="보안 대시보드", layout="wide")
 
@@ -14,18 +15,23 @@ if menu == "실시간 트래픽 모니터링":
 	st.title("지역 네트워크 악성 도메인 및 트래픽 실시간 탐지 대시보드")
 	st.write("현재 선택된 메뉴 : 실시간 트래픽 모니터링")
 
-	dns_df = pd.read_csv("dns_logs.csv")
+	target_file = "dns_alerts.csv" if os.path.exists("dns_alerts.csv") else "dns_logs.csv"
+	dns_df = pd.read_csv(target_file)
 
 	total_dns = len(dns_df)
-	noerror_count = len(dns_df[dns_df['response_code'] == 'NOERROR'])
-	nxdomain_count = len(dns_df[dns_df['response_code'] == 'NXDOMAIN'])
+	noerror_count = len(dns_df[dns_df['response_code'] == 'NOERROR']) if 'response_code' in dns_df.columns else 0
+
+	if 'suspicious' in dns_df.columns:
+		alert_count = len(dns_df[dns_df['suspicious'] == True])
+	else:
+		alert_count = 0
 
 	# 위험도 관련 탐지 추가 예정
 	st.subheader("탐지 현황 요약")
 	col1, col2, col3, col4 = st.columns(4)
 	col1.metric(label="전체 DNS 로그", value=f"{total_dns}건")
 	col2.metric(label="정상 응답 (NOERROR)", value=f"{noerror_count}건")
-	col3.metric(label="도메인 없음 (NXDOMAIN)", value=f"{nxdomain_count}건")
+	col3.metric(label="의심 도메인 탐지", value=f"{alert_count}건", delta=f"-{alert_count}" if alert_count > 0 else "Safe", delta_color="inverse")
 	col4.metric(label="탐지 상태", value="정상 작동중", delta="Live")
 
 	st.divider()

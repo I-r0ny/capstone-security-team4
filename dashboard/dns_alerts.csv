@@ -1,0 +1,9 @@
+﻿event_id,timestamp,src_ip,query_name,query_type,response_code,answer_ip,ttl,domain_length,tld,suspicious,reasons
+dns_001,2026-10-15T09:00:00Z,192.0.2.10,www.example.com,A,NOERROR,192.0.2.20,300,15,com,False,NONE
+dns_002,2026-10-15T09:01:00Z,192.0.2.11,login.example.test,A,NXDOMAIN,,0,18,test,True,SUSPICIOUS_TLD
+dns_003,2026-10-15T09:02:00Z,192.0.2.12,api.example.com,A,NOERROR,192.0.2.30,120,15,com,False,NONE
+dns_004,2026-10-15T09:03:00Z,192.0.2.13,random-long-subdomain.example.test,TXT,NXDOMAIN,,0,34,test,True,SUSPICIOUS_TLD
+dns_005,2026-10-15T09:04:00Z,192.0.2.10,mail.example.org,MX,NOERROR,,600,16,org,False,NONE
+dns_006,2026-10-15T09:05:00Z,192.0.2.11,cdn.example.net,AAAA,NOERROR,2001:db8::10,180,15,net,False,NONE
+dns_007,2026-10-15T09:06:00Z,192.0.2.12,update.example.test,A,SERVFAIL,,0,19,test,True,SUSPICIOUS_TLD
+dns_008,2026-10-15T09:07:00Z,192.0.2.14,shop.example.org,A,NOERROR,192.0.2.40,300,16,org,False,NONE
