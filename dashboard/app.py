@@ -62,8 +62,21 @@ if menu == "실시간 트래픽 모니터링":
 
 	with right_col:
 		st.subheader("응답 코드 분포 차트")
-		response_counts = dns_df['response_code'].value_counts()
-		st.bar_chart(response_counts, use_container_width=True)
+		if 'response_code' in dns_df.columns:
+			import altair as alt
+
+			response_counts = dns_df['response_code'].value_counts().reset_index()
+			response_counts.columns = ['response_code', 'count']
+
+			chart = alt.Chart(response_counts).mark_bar(size=40).encode(
+				x=alt.X('response_code:N', axis=alt.Axis(labelAngle=0), title='응답 코드'),
+				y=alt.Y('count:Q', title='건수')
+			).properties(height=280)
+
+			st.altair_chart(chart, use_container_width=True)
+
+		else:
+			st.info("응답 코드 데이터가 없습니다.")
 
 # 악성 도메인 차단
 elif menu == "악성 도메인 차단 목록":
@@ -104,8 +117,21 @@ elif menu == "악성 도메인 차단 목록":
 
 		with right_col:
 			st.subheader("프로토콜별 트래픽 분포 차트")
-			protocol_counts = flow_df['protocol'].value_counts()
-			st.bar_chart(protocol_counts, use_container_width=True)
+			if 'protocol' in flow_df.columns:
+				import altair as alt
+
+				protocol_counts = flow_df['protocol'].value_counts().reset_index()
+				protocol_counts.columns = ['protocol', 'count']
+
+				chart = alt.Chart(protocol_counts).mark_bar(size=40).encode(
+					x=alt.X('protocol:N', axis=alt.Axis(labelAngle=0), title='프로토콜'),
+					y=alt.Y('count:Q', title='건수')
+				).properties(height=280)
+
+				st.altair_chart(chart, use_container_width=True)
+
+			else:
+				st.info("프로토콜 데이터가 없습니다.")
 
 	except FileNotFoundError:
 		st.error("로그 파일 탐색 실패")
@@ -114,4 +140,53 @@ elif menu == "악성 도메인 차단 목록":
 elif menu == "시스템 로그 분석":
 	st.title("시스템 로그 및 트래픽 분석")
 	st.write("현재 선택된 메뉴 : 시스템 로그 분석")
-	st.warning("로그 분석 결과 및 시각화 그래프 추가 예정")
+
+	target_file = "dns_alerts.csv" if os.path.exists("dns_alerts.csv") else "dns_logs.csv"
+	try:
+		analysis_df = pd.read_csv(target_file)
+	except Exception as e:
+		analysis_df = pd.DataFrame()
+
+	if not analysis_df.empty and 'suspicious' in analysis_df.columns:
+		alert_df = analysis_df[analysis_df['suspicious'] == True]
+		total_alerts = len(alert_df)
+		total_logs = len(analysis_df)
+		alert_rate = (total_alerts / total_logs) * 100 if total_logs > 0 else 0
+
+		st.subheader("보안 위협 탐지 통계 리포트")
+		stat_col1, stat_col2, stat_col3 = st.columns(3)
+		stat_col1.metric(label="총 분석 로그수", value=f"{total_logs}건")
+		stat_col2.metric(label="위협 탐지 건수", value=f"{total_alerts}건", delta=f"{alert_rate:.1f}% 위협율", delta_color="inverse")
+		stat_col3.metric(label="시스템 보안 등급", value="주의" if total_alerts > 0 else "안전", delta="Monitor")
+
+		st.divider()
+
+		left_report, right_report = st.columns([1.3, 1])
+
+		with left_report:
+			st.subheader("의심 도메인 경고 상세 목록")
+			if total_alerts > 0:
+				st.warning(f"총 {total_alerts}건의 의심 도메인이 탐지되었습니다.")
+				st.dataframe(alert_df, use_container_width=True)
+			else:
+				st.success("탐지된 의심 도메인이 없습니다. 안전한 상태입니다!")
+
+		with right_report:
+			st.subheader("탐지 사유 분석")
+			if total_alerts > 0 and 'reasons' in alert_df.columns:
+				import altair as alt
+
+				reason_counts = alert_df['reasons'].value_counts().reset_index()
+				reason_counts.columns = ['reason', 'count']
+
+				chart = alt.Chart(reason_counts).mark_bar(size=50).encode(
+					x=alt.X('reason:N', axis=alt.Axis(labelAngle=0), title='탐지 사유'),
+					y=alt.Y('count:Q', title='탐지 건수')
+				).properties(height=280)
+
+				st.altair_chart(chart, use_container_width=True)
+			else:
+				st.info("시각화할 탐지 사유 데이터가 없습니다.")
+
+	else:
+		st.warning("탐지 결과 파일이 존재하지 않거나, 'suspicious' 컬럼을 찾을 수 없습니다. 스크립트를 먼저 실행해 주세요.")
