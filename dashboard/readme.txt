@@ -8,5 +8,6 @@
 2. 경고 알림 : 위험 수준에 따른 시각적 경고 배너 제공
 3. 로그 관리 : 탐지된 악성 도메인 상세 정보 조회 기능
 
-사용 예정 기술 스택
-- Python / Streamlit (또는 선택한 웹 프레임워크)
+개발 환경 및 기술 스택
+- Language : Python
+- UI Framework : Streamlit
