@@ -1,0 +1,5 @@
+run_id,run_name,data_kind,duration_s,benign_rate,capture,dnsmasq_conf,total_rows,sent,os_noise,dnsmasq_queries,zeek_rows,csv_rows,matched,unlabeled,missing,no_response,counts_match,leaked_queries,leaked_names,rule_mismatch,tp,fp,fn,tn,recall_pct,fpr_pct,precision_pct,malicious_rows,benign_rows,v2_tp,v2_fp,v2_fn,v2_tn,v2_recall_pct,v2_fpr_pct,v2_precision_pct,detector_rows_per_s
+A,실트래픽 5분 (가이드 4절 그대로),실트래픽,300,1,Zeek 실시간 캡처 (-C -i enp0s8),가이드 원본 (local= 없음),382,382,0,382,382,382,382,0,0,0,일치,8,8,0,54,4,35,286,60.7,1.38,93.1,89,290,80,0,9,290,89.9,0.00,100.0,70271
+B,실트래픽 30분 (오탐률 측정),실트래픽,1800,3,tcpdump → Zeek 오프라인 (-C -r),누출 보완 (local= 추가),6104,6038,66,6104,6104,6104,6038,66,0,0,일치,0,0,0,329,72,210,5424,61.0,1.31,82.0,539,5496,485,0,54,5496,90.0,0.00,100.0,44021
+S300,합성 5분 (규칙 기능 검증),합성,300,1,VM 없이 직접 생성,-,399,,,,,399,,,,,,,,0,54,4,35,286,60.7,1.38,93.1,89,290,80,0,9,290,89.9,0.00,100.0,77248
+S24h,합성 24시간 (성능·부하),합성,86400,3,VM 없이 직접 생성,-,290786,,,,,290786,,,,,,,,0,16596,3456,10080,260634,62.2,1.31,82.8,26676,264090,24156,51,2520,264039,90.6,0.02,99.8,78816

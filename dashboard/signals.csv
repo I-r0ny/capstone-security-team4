@@ -1,0 +1,11 @@
+id,item,expected,measured,result
+c2_interval,C2 비콘 간격 평균,15초 (±0.5초 지터),14.99초 (범위 14.50~15.50),일치
+dga_burst,DGA 폭주,5분마다 15초 안에 30건 ×6,"6회, 회당 30건, 최대 14.9초",일치
+dga_rcode,DGA 응답코드,전부 NXDOMAIN,NXDOMAIN 180,일치
+tunnel_len,터널 도메인 길이,"100자 초과, 라벨 40~63자","104~199자, 라벨 40~63자",일치
+tunnel_entropy,터널 첫 라벨 엔트로피,정상보다 뚜렷이 높음 (base32 ≈ 4.5~5 bit),4.50 bit (정상 0.81),일치
+benign_rcode,정상 트래픽 응답,NXDOMAIN 없음,NOERROR 5388,일치
+leak_asis,업스트림 누출 — 가이드 원본 설정 (5분),0건 (안전 원칙),8건 (TXT 터널 질의 8개 이름),불일치
+leak_fixed,업스트림 누출 — local= 보완 설정 (30분),0건,0건,일치
+checksum,Zeek -C 없이 같은 pcap 분석,패킷 버림 → 행 수 부족 (가이드 7절),dns.log 0행 / -C 사용 시 382행,재현
+root_query,Zeek 의 루트(.) 질의 표기,query 빈 값 → EMPTY_DOMAIN 오탐 (가이드 6절),빈 query 1행 중 EMPTY_DOMAIN 1행,재현

@@ -1,0 +1,42 @@
+run_id,scenario,scenario_ko,label,label_ko,rows,alerts_current,alerts_proposed,current_pct,proposed_pct,spec_match,expected_reasons,actual_reasons,verdict
+A,dga_nxdomain,DGA (NXDOMAIN 폭주),malicious,악성,30,0,21,0.0,70.0,30,NONE,NONE ×30,미탐
+A,typosquat,타이포·동형이의 도메인,malicious,악성,5,0,5,0.0,100.0,5,NONE,NONE ×5,미탐
+A,c2_beacon,C2 비콘 (15초 주기),malicious,악성,20,20,20,100.0,100.0,20,SUSPICIOUS_TLD,SUSPICIOUS_TLD ×20,탐지
+A,dns_tunnel,DNS 터널링,malicious,악성,20,20,20,100.0,100.0,20,LONG_DOMAIN,LONG_DOMAIN ×20,탐지
+A,dns_tunnel_susp_tld,터널링 + 의심 TLD,malicious,악성,8,8,8,100.0,100.0,8,LONG_DOMAIN|SUSPICIOUS_TLD,LONG_DOMAIN|SUSPICIOUS_TLD ×8,탐지
+A,susp_tld_random,의심 TLD 피싱형,malicious,악성,6,6,6,100.0,100.0,6,SUSPICIOUS_TLD,SUSPICIOUS_TLD ×6,탐지
+A,benign_fp_tld,정상인데 의심 TLD,benign,정상,3,3,0,100.0,0.0,3,SUSPICIOUS_TLD,SUSPICIOUS_TLD ×3,오탐
+A,root_ns_query,루트(.) NS 질의,benign,정상,1,1,0,100.0,0.0,1,EMPTY_DOMAIN,EMPTY_DOMAIN ×1,오탐
+A,benign_popular,정상 인기 도메인,benign,정상,284,0,0,0.0,0.0,284,NONE,NONE ×284,정상
+A,benign_ptr,정상 PTR 역조회,benign,정상,2,0,0,0.0,0.0,2,NONE,NONE ×2,정상
+A,boundary_len100,경계: 정확히 100자,rule_test,규칙 시험,1,0,0,0.0,0.0,1,NONE,NONE ×1,명세 일치 1/1
+A,boundary_len101,경계: 101자,rule_test,규칙 시험,1,1,1,100.0,100.0,1,LONG_DOMAIN,LONG_DOMAIN ×1,명세 일치 1/1
+A,boundary_label63,경계: 라벨 63자,rule_test,규칙 시험,1,0,0,0.0,0.0,1,NONE,NONE ×1,명세 일치 1/1
+B,dga_nxdomain,DGA (NXDOMAIN 폭주),malicious,악성,180,0,126,0.0,70.0,180,NONE,NONE ×180,미탐
+B,typosquat,타이포·동형이의 도메인,malicious,악성,30,0,30,0.0,100.0,30,NONE,NONE ×30,미탐
+B,c2_beacon,C2 비콘 (15초 주기),malicious,악성,120,120,120,100.0,100.0,120,SUSPICIOUS_TLD,SUSPICIOUS_TLD ×120,탐지
+B,dns_tunnel,DNS 터널링,malicious,악성,125,125,125,100.0,100.0,125,LONG_DOMAIN,LONG_DOMAIN ×125,탐지
+B,dns_tunnel_susp_tld,터널링 + 의심 TLD,malicious,악성,48,48,48,100.0,100.0,48,LONG_DOMAIN|SUSPICIOUS_TLD,LONG_DOMAIN|SUSPICIOUS_TLD ×48,탐지
+B,susp_tld_random,의심 TLD 피싱형,malicious,악성,36,36,36,100.0,100.0,36,SUSPICIOUS_TLD,SUSPICIOUS_TLD ×36,탐지
+B,benign_fp_tld,정상인데 의심 TLD,benign,정상,54,54,0,100.0,0.0,54,SUSPICIOUS_TLD,SUSPICIOUS_TLD ×54,오탐
+B,root_ns_query,루트(.) NS 질의,benign,정상,18,18,0,100.0,0.0,18,EMPTY_DOMAIN,EMPTY_DOMAIN ×18,오탐
+B,benign_popular,정상 인기 도메인,benign,정상,5388,0,0,0.0,0.0,5388,NONE,NONE ×5388,정상
+B,benign_ptr,정상 PTR 역조회,benign,정상,36,0,0,0.0,0.0,36,NONE,NONE ×36,정상
+B,unlabeled,OS 백그라운드 (라벨 없음),unlabeled,라벨 없음,66,0,0,0.0,0.0,66,-,NONE ×66,정상
+B,boundary_len100,경계: 정확히 100자,rule_test,규칙 시험,1,0,0,0.0,0.0,1,NONE,NONE ×1,명세 일치 1/1
+B,boundary_len101,경계: 101자,rule_test,규칙 시험,1,1,1,100.0,100.0,1,LONG_DOMAIN,LONG_DOMAIN ×1,명세 일치 1/1
+B,boundary_label63,경계: 라벨 63자,rule_test,규칙 시험,1,0,0,0.0,0.0,1,NONE,NONE ×1,명세 일치 1/1
+S300,dga_nxdomain,DGA (NXDOMAIN 폭주),malicious,악성,30,0,21,0.0,70.0,30,NONE,NONE ×30,미탐
+S300,typosquat,타이포·동형이의 도메인,malicious,악성,5,0,5,0.0,100.0,5,NONE,NONE ×5,미탐
+S300,c2_beacon,C2 비콘 (15초 주기),malicious,악성,20,20,20,100.0,100.0,20,SUSPICIOUS_TLD,SUSPICIOUS_TLD ×20,탐지
+S300,dns_tunnel,DNS 터널링,malicious,악성,20,20,20,100.0,100.0,20,LONG_DOMAIN,LONG_DOMAIN ×20,탐지
+S300,dns_tunnel_susp_tld,터널링 + 의심 TLD,malicious,악성,8,8,8,100.0,100.0,8,LONG_DOMAIN|SUSPICIOUS_TLD,LONG_DOMAIN|SUSPICIOUS_TLD ×8,탐지
+S300,susp_tld_random,의심 TLD 피싱형,malicious,악성,6,6,6,100.0,100.0,6,SUSPICIOUS_TLD,SUSPICIOUS_TLD ×6,탐지
+S300,benign_fp_tld,정상인데 의심 TLD,benign,정상,3,3,0,100.0,0.0,3,SUSPICIOUS_TLD,SUSPICIOUS_TLD ×3,오탐
+S300,root_ns_query,루트(.) NS 질의,benign,정상,1,1,0,100.0,0.0,1,EMPTY_DOMAIN,EMPTY_DOMAIN ×1,오탐
+S300,benign_popular,정상 인기 도메인,benign,정상,284,0,0,0.0,0.0,284,NONE,NONE ×284,정상
+S300,benign_ptr,정상 PTR 역조회,benign,정상,2,0,0,0.0,0.0,2,NONE,NONE ×2,정상
+S300,boundary_len100,경계: 정확히 100자,rule_test,규칙 시험,1,0,0,0.0,0.0,1,NONE,NONE ×1,명세 일치 1/1
+S300,boundary_len101,경계: 101자,rule_test,규칙 시험,1,1,1,100.0,100.0,1,LONG_DOMAIN,LONG_DOMAIN ×1,명세 일치 1/1
+S300,boundary_label63,경계: 라벨 63자,rule_test,규칙 시험,1,0,0,0.0,0.0,1,NONE,NONE ×1,명세 일치 1/1
+S300,edge_case,입력 처리 edge case,rule_test,규칙 시험,17,7,6,41.2,35.3,17,NONE,"NONE ×10, SUSPICIOUS_TLD ×3, EMPTY_DOMAIN ×3",명세 일치 17/17

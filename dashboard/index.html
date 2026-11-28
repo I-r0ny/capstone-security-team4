@@ -1,0 +1,422 @@
+<meta name='dash-one-writer'>
+<meta name='dash-form' content='dashboard'>
+<style>
+.gd{display:flex;flex-direction:column;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.gd-head h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.gd-meta{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:var(--cds-gap-xs) 0 0;max-width:90ch}
+.gd-take{font-size:var(--cds-font-size-body);line-height:1.65;margin:var(--cds-gap-md) 0 0;max-width:78ch}
+.gd-take b{font-variant-numeric:tabular-nums}
+.gd-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:var(--cds-gap-md)}
+.gd-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-xs);min-width:0}
+.gd-card h3{margin:0;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted)}
+.gd-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;line-height:1.25;overflow-wrap:anywhere}
+.gd-unit{font-size:var(--cds-font-size-body);color:var(--color-fg-muted);margin-left:2px}
+.gd-small{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.5}
+.gd-small b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.gd-sec{display:flex;flex-direction:column;gap:var(--cds-gap-sm);min-width:0}
+.gd-sec h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.gd-lede{margin:0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.55;max-width:84ch}
+.gd-row{display:flex;gap:var(--cds-gap-md);align-items:center;flex-wrap:wrap}
+.gd-legend{display:flex;gap:var(--cds-gap-md);flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.gd-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.gd-chart{position:relative;min-height:320px;width:100%}
+.gd-chart svg{display:block;overflow:visible}
+.gd-lbl{fill:var(--color-fg);font-size:var(--cds-font-size-caption)}
+.gd-lbl-tag{fill:var(--cds-text-secondary)}
+.gd-val{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.gd-axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.gd-axis path,.gd-axis line{stroke:var(--cds-chart-axis)}
+.gd-grid line{stroke:var(--cds-chart-grid)}
+.gd-hover{fill:transparent}
+.gd-rule{stroke:var(--cds-chart-reference);stroke-dasharray:3 3}
+.gd-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md);font-size:var(--cds-font-size-caption);color:var(--color-fg);line-height:1.5;max-width:280px;z-index:2}
+.gd-tip .gd-tip-h{font-weight:var(--cds-font-weight-medium)}
+.gd-tip .gd-tip-m{color:var(--cds-text-secondary)}
+.gd-tablewrap{overflow-x:auto;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.gd-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.gd-table th,.gd-table td{padding:7px 10px;border-bottom:1px solid var(--color-border-line);text-align:left;white-space:nowrap;vertical-align:top}
+.gd-table tr:last-child td{border-bottom:0}
+.gd-table th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);background:var(--color-panel)}
+.gd-table .num{text-align:right}
+.gd-table .wrap{white-space:normal;min-width:180px}
+.gd-good{color:var(--color-ok)}
+.gd-badc{color:var(--color-bad)}
+.gd-warnc{color:var(--color-warn)}
+.gd-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.95em}
+.gd-notes{font-size:var(--cds-font-size-caption);line-height:1.6;max-width:90ch}
+.gd-notes summary{cursor:pointer;font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-body)}
+.gd-notes li{margin:4px 0}
+</style>
+
+<div class='gd'>
+  <header class='gd-head' id='overview'>
+    <h1>Guard 테스트베드 자체 테스트</h1>
+    <p class='gd-meta'>2026-11-27 · testbed-data-guide.md 의 VirtualBox Host-only 구성(sensor 192.168.56.10 / client 192.168.56.20~27)을 Claude 샌드박스의 네트워크 네임스페이스로 재현 · dnsmasq 2.91 + Zeek 8.0.11 · 탐지기는 가이드 6절의 현재 규칙을 그대로 옮긴 재구성본</p>
+    <p class='gd-take' data-read lang='ko'>5분 실트래픽 수집에서 client 전송 <b class='dash-skeleton' data-draw='tk_a_sent' data-source='runs' data-field='sent' data-where='run_id=A'>—</b>건, dnsmasq 쿼리 로그 <b class='dash-skeleton' data-draw='tk_a_dm' data-source='runs' data-field='dnsmasq_queries' data-where='run_id=A'>—</b>건, Zeek 변환 <b class='dash-skeleton' data-draw='tk_a_csv' data-source='runs' data-field='csv_rows' data-where='run_id=A'>—</b>행으로 건수가 <b class='dash-skeleton' data-draw='tk_a_match' data-source='runs' data-field='counts_match' data-where='run_id=A'>—</b>했습니다. 30분 실트래픽에서 현재 규칙은 악성 쿼리의 <b class='dash-skeleton' data-draw='tk_b_recall' data-source='runs' data-field='recall_pct' data-where='run_id=B'>—</b>%를 잡았고 정상 쿼리 오탐률은 <b class='dash-skeleton' data-draw='tk_b_fpr' data-source='runs' data-field='fpr_pct' data-where='run_id=B'>—</b>%였습니다. 가이드 원본 dnsmasq 설정에서는 터널링 TXT 질의 <b class='dash-skeleton' data-draw='tk_a_leak' data-source='runs' data-field='leaked_queries' data-where='run_id=A'>—</b>건이 업스트림으로 나갔습니다.</p>
+  </header>
+
+  <section class='gd-tiles' id='tiles'>
+    <div class='gd-card' id='tile-counts'>
+      <h3>수집 건수 3중 확인 · 5분 실행</h3>
+      <div class='gd-big'><span class='dash-skeleton' data-draw='t_a_sent' data-source='runs' data-field='sent' data-where='run_id=A'>—</span> = <span class='dash-skeleton' data-draw='t_a_dm' data-source='runs' data-field='dnsmasq_queries' data-where='run_id=A'>—</span> = <span class='dash-skeleton' data-draw='t_a_csv' data-source='runs' data-field='csv_rows' data-where='run_id=A'>—</span></div>
+      <div class='gd-small'>client 전송 = dnsmasq <span class='gd-mono'>query[</span> = Zeek 변환 행 · 캡처 누락 <b class='dash-skeleton' data-draw='t_a_miss' data-source='runs' data-field='missing' data-where='run_id=A'>—</b>건 · NO_RESPONSE <b class='dash-skeleton' data-draw='t_a_nores' data-source='runs' data-field='no_response' data-where='run_id=A'>—</b>행</div>
+    </div>
+    <div class='gd-card' id='tile-recall'>
+      <h3>현재 규칙 탐지율 · 30분 실행</h3>
+      <div class='gd-big'><span class='dash-skeleton' data-draw='t_b_recall' data-source='runs' data-field='recall_pct' data-where='run_id=B'>—</span><span class='gd-unit'>%</span></div>
+      <div class='gd-small'>악성 <b class='dash-skeleton' data-draw='t_b_mal' data-source='runs' data-field='malicious_rows' data-where='run_id=B'>—</b>건 중 미탐 <b class='dash-skeleton' data-draw='t_b_fn' data-source='runs' data-field='fn' data-where='run_id=B'>—</b>건 — DGA·타이포 도메인은 현재 규칙에 걸리는 항목이 없음</div>
+    </div>
+    <div class='gd-card' id='tile-fpr'>
+      <h3>현재 규칙 오탐률 · 30분 실행</h3>
+      <div class='gd-big'><span class='dash-skeleton' data-draw='t_b_fpr' data-source='runs' data-field='fpr_pct' data-where='run_id=B'>—</span><span class='gd-unit'>%</span></div>
+      <div class='gd-small'>정상 <b class='dash-skeleton' data-draw='t_b_ben' data-source='runs' data-field='benign_rows' data-where='run_id=B'>—</b>건 중 오탐 <b class='dash-skeleton' data-draw='t_b_fp' data-source='runs' data-field='fp' data-where='run_id=B'>—</b>건 — abc.xyz 같은 정상 의심 TLD 와 루트(.) NS 질의</div>
+    </div>
+    <div class='gd-card' id='tile-leak'>
+      <h3>업스트림으로 나간 시나리오 악성 질의</h3>
+      <div class='gd-big'><span class='dash-skeleton' data-draw='t_a_leak' data-source='runs' data-field='leaked_queries' data-where='run_id=A'>—</span> → <span class='dash-skeleton' data-draw='t_b_leak' data-source='runs' data-field='leaked_queries' data-where='run_id=B'>—</span></div>
+      <div class='gd-small'>가이드 원본 설정(5분) → <span class='gd-mono'>local=/tld/</span> 보완 설정(30분) · dnsmasq <span class='gd-mono'>forwarded</span> 로그 기준</div>
+    </div>
+    <div class='gd-card' id='tile-v2'>
+      <h3>보완 규칙 시뮬레이션 · 30분 실행</h3>
+      <div class='gd-big'><span class='dash-skeleton' data-draw='t_b_v2recall' data-source='runs' data-field='v2_recall_pct' data-where='run_id=B'>—</span><span class='gd-unit'>% 탐지</span></div>
+      <div class='gd-small'>오탐률 <b class='dash-skeleton' data-draw='t_b_v2fpr' data-source='runs' data-field='v2_fpr_pct' data-where='run_id=B'>—</b>% · 같은 사람이 공격 데이터와 규칙을 만들었으니 낙관적인 값</div>
+    </div>
+  </section>
+
+  <section class='gd-sec' id='scenarios'>
+    <div class='gd-row'>
+      <h2>시나리오별 경보율 — 현재 규칙 vs 보완 규칙</h2>
+      <select class='dash-select' id='scen-run' aria-label='실행 선택'>
+        <option value='B'>실트래픽 30분 (B)</option>
+        <option value='A'>실트래픽 5분 (A)</option>
+        <option value='S300'>합성 5분 (S300)</option>
+      </select>
+    </div>
+    <p class='gd-lede'>막대 하나가 한 시나리오의 쿼리 중 경보가 난 비율입니다. 악성은 100% 가 목표, 정상은 0% 가 목표입니다. 보완 규칙은 실시간 처리처럼 그 시점까지 본 로그만 쓰기 때문에 DGA 는 폭주가 시작되고 10번째 NXDOMAIN 부터 잡힙니다.</p>
+    <div class='gd-legend'><span><i class='gd-sw' data-sw='0'></i>현재 규칙 (SUSPICIOUS_TLD · LONG_DOMAIN · EMPTY_DOMAIN)</span><span><i class='gd-sw' data-sw='1'></i>보완 규칙 시뮬레이션 (현재 + NXDOMAIN 폭주 · 주기 비콘 · 타이포/동형이의 · 터널 패턴 · 허용목록)</span></div>
+    <div class='gd-chart dash-skeleton' id='scen-chart' data-draw='scen_chart' data-source='scenarios'></div>
+    <div class='gd-tablewrap'>
+      <table class='gd-table' id='scen-table' data-source='scenarios' data-row-key='run_id,scenario'>
+        <thead><tr>
+          <th data-field='scenario_ko'>시나리오</th><th data-field='label_ko'>라벨</th><th class='num' data-field='rows'>쿼리</th>
+          <th class='num' data-field='alerts_current'>현재 경보</th><th class='num' data-field='alerts_proposed'>보완 경보</th>
+          <th data-field='verdict'>현재 규칙 판정</th><th data-field='expected_reasons'>기대 reasons</th><th data-field='actual_reasons'>실제 reasons</th>
+        </tr></thead>
+        <tbody data-draw='scen_body'></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class='gd-sec' id='timeline'>
+    <h2>분당 쿼리와 경보 — 30분 실행</h2>
+    <p class='gd-lede'>정상 트래픽은 일반 사용자 4명과 관리자의 페이지 방문(대표 도메인 + CDN), 악성은 5분마다 오는 DGA 폭주와 상시 비콘·터널링입니다. 보완 규칙 선이 현재 규칙 선보다 위로 튀는 곳이 DGA 폭주 구간입니다.</p>
+    <div class='gd-legend'><span><i class='gd-sw' data-sw='0'></i>전체 쿼리</span><span><i class='gd-sw' data-sw='1'></i>악성 쿼리 (정답)</span><span><i class='gd-sw' data-sw='2'></i>현재 규칙 경보</span><span><i class='gd-sw' data-sw='3'></i>보완 규칙 경보</span></div>
+    <div class='gd-chart dash-skeleton' id='minute-chart' data-draw='minute_chart' data-source='per_minute'></div>
+  </section>
+
+  <section class='gd-sec' id='profiles'>
+    <h2>출발지 IP 별 행동 — 30분 실행 (Zeek dns.log + conn.log)</h2>
+    <p class='gd-lede'>감염 역할을 맡은 IP 는 규칙 없이도 숫자에서 드러납니다. .24 는 NXDOMAIN 비율, .23 은 같은 도메인을 일정 간격(CV≈0)으로 반복, .25 는 긴 고엔트로피 이름과 쿼리당 상향 바이트가 다릅니다. CV 는 반복 간격의 표준편차 ÷ 평균이며 0 에 가까울수록 기계적인 주기입니다.</p>
+    <div class='gd-tablewrap'>
+      <table class='gd-table' id='profile-table' data-source='profiles' data-row-key='src_ip'>
+        <thead><tr>
+          <th data-field='src_ip'>출발지</th><th data-field='role'>역할</th><th class='num' data-field='queries'>쿼리</th><th class='num' data-field='unique'>고유 이름</th>
+          <th class='num' data-field='nxdomain_pct'>NXDOMAIN %</th><th class='num' data-field='txt_pct'>TXT %</th><th class='num' data-field='avg_len'>평균 길이</th>
+          <th class='num' data-field='max_len'>최대 길이</th><th class='num' data-field='entropy'>첫 라벨 엔트로피</th><th class='num' data-field='max_q_15s'>15초 최대</th>
+          <th data-field='top_domain'>가장 많이 물은 이름</th><th class='num' data-field='interval_mean'>반복 간격(초)</th><th class='num' data-field='interval_cv'>간격 CV</th>
+          <th class='num' data-field='bytes_out_per_flow'>쿼리당 상향 바이트</th><th class='num' data-field='alerts_current'>현재 경보</th>
+        </tr></thead>
+        <tbody data-draw='profile_body'></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class='gd-sec' id='signals'>
+    <h2>점검 항목 — 데이터·환경이 의도대로 동작했나</h2>
+    <p class='gd-lede'>생성한 공격 패턴이 실제 캡처에 그대로 남았는지, 가이드의 안전 원칙과 문제 해결 항목이 재현되는지 확인한 결과입니다.</p>
+    <div class='gd-tablewrap'>
+      <table class='gd-table' id='signal-table' data-source='signals' data-row-key='id'>
+        <thead><tr><th data-field='item'>항목</th><th data-field='expected'>기대</th><th data-field='measured'>측정</th><th data-field='result'>결과</th></tr></thead>
+        <tbody data-draw='signal_body'></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class='gd-sec' id='runs'>
+    <h2>실행별 파이프라인 요약</h2>
+    <p class='gd-lede'>규칙 불일치는 탐지기 reasons 와 정답(gt_reasons)이 다른 행 수로, 0 이면 탐지기가 명세대로 동작한 것입니다. 탐지율·오탐률은 쿼리 단위이며 OS 백그라운드 조회(라벨 없음)는 오탐률에서 뺐습니다.</p>
+    <div class='gd-tablewrap'>
+      <table class='gd-table' id='run-table' data-source='runs' data-row-key='run_id'>
+        <thead><tr>
+          <th data-field='run_name'>실행</th><th data-field='capture'>캡처</th><th data-field='dnsmasq_conf'>dnsmasq 설정</th>
+          <th class='num' data-field='total_rows'>분석 행</th><th class='num' data-field='sent'>전송</th><th class='num' data-field='os_noise'>OS 소음</th>
+          <th class='num' data-field='dnsmasq_queries'>dnsmasq</th><th class='num' data-field='csv_rows'>Zeek 변환</th><th data-field='counts_match'>3중 확인</th>
+          <th class='num' data-field='rule_mismatch'>규칙 불일치</th><th class='num' data-field='recall_pct'>탐지율 %</th><th class='num' data-field='fpr_pct'>오탐률 %</th>
+          <th class='num' data-field='v2_recall_pct'>보완 탐지율 %</th><th class='num' data-field='v2_fpr_pct'>보완 오탐률 %</th><th class='num' data-field='detector_rows_per_s'>탐지기 행/초</th>
+        </tr></thead>
+        <tbody data-draw='run_body'></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class='gd-notes' id='notes'>
+    <summary>환경 차이와 한계</summary>
+    <ul>
+      <li><b>VirtualBox 대신 네트워크 네임스페이스</b> — 브리지 vboxnet0(192.168.56.1)를 Host-only 스위치로, guard-sensor·guard-client 네임스페이스를 두 VM 으로, 인터페이스 이름도 enp0s8/enp0s3 로 맞췄습니다. client 는 NAT 없이 sensor 만 보입니다.</li>
+      <li><b>업스트림은 가짜 인터넷</b> — 샌드박스는 외부 DNS 가 막혀 있어 VirtualBox NAT DNS(10.0.2.3) 자리에 정상 도메인을 문서용 주소(203.0.113.0/24)로 답하는 서버를 두었습니다. 정상 도메인의 응답 IP 는 실제와 다릅니다.</li>
+      <li><b>스크립트는 재구성본</b> — 팀 원본 키트와 dns_detector.py 를 받을 수 없어 가이드 명세대로 다시 만들었습니다. 규칙 불일치 0 은 재구성 탐지기 기준이며, 원본 탐지기로 같은 데이터를 다시 돌려 봐야 합니다.</li>
+      <li><b>보완 규칙 수치는 참고용</b> — 공격 데이터와 보완 규칙을 같은 사람이 만들었기 때문에 탐지율이 실제보다 높게 나옵니다. 임계값(60초 10건, 간격 CV 0.1, 엔트로피 3.5 등)은 출발점일 뿐이며 실제 정상 트래픽(주기적인 업데이트 확인, NTP 등)으로 오탐을 다시 재야 합니다.</li>
+      <li><b>30분 실행 캡처</b> — Zeek 빌드 중에 시작해서 tcpdump 로 pcap 을 받고 끝난 뒤 <span class='gd-mono'>zeek -C -r</span> 로 분석했습니다. 5분 실행은 가이드대로 Zeek 실시간 캡처입니다.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+(function () {
+  // 범례 색 (그리기 밖에서는 style 만 바꾼다)
+  document.querySelectorAll('.gd-sw').forEach(function (el) {
+    var i = +el.getAttribute('data-sw');
+    el.style.background = dash.colors[i % dash.colors.length];
+  });
+  var sel = document.querySelectorAll('#scen-run');
+  sel.forEach(function (s) {
+    s.addEventListener('change', function () { window.gdScenRun = s.value; dash.draw('scen_chart'); dash.draw('scen_body'); });
+  });
+  window.gdScenRun = 'B';
+})();
+</script>
+
+<script>
+(function () {
+  var fInt = d3.format(',');
+  function fmt(v, f) {
+    if (v === '' || v == null) return '—';
+    if (f === 'int') return fInt(+v);
+    if (f === 'p1') return (+v).toFixed(1);
+    if (f === 'p2') return (+v).toFixed(2);
+    return String(v);
+  }
+  var cells = [
+    ['tk_a_sent', 'A', 'sent', 'int'], ['tk_a_dm', 'A', 'dnsmasq_queries', 'int'], ['tk_a_csv', 'A', 'csv_rows', 'int'],
+    ['tk_a_match', 'A', 'counts_match', 'txt'], ['tk_b_recall', 'B', 'recall_pct', 'p1'], ['tk_b_fpr', 'B', 'fpr_pct', 'p2'],
+    ['tk_a_leak', 'A', 'leaked_queries', 'int'],
+    ['t_a_sent', 'A', 'sent', 'int'], ['t_a_dm', 'A', 'dnsmasq_queries', 'int'], ['t_a_csv', 'A', 'csv_rows', 'int'],
+    ['t_a_miss', 'A', 'missing', 'int'], ['t_a_nores', 'A', 'no_response', 'int'],
+    ['t_b_recall', 'B', 'recall_pct', 'p1'], ['t_b_mal', 'B', 'malicious_rows', 'int'], ['t_b_fn', 'B', 'fn', 'int'],
+    ['t_b_fpr', 'B', 'fpr_pct', 'p2'], ['t_b_ben', 'B', 'benign_rows', 'int'], ['t_b_fp', 'B', 'fp', 'int'],
+    ['t_a_leak', 'A', 'leaked_queries', 'int'], ['t_b_leak', 'B', 'leaked_queries', 'int'],
+    ['t_b_v2recall', 'B', 'v2_recall_pct', 'p1'], ['t_b_v2fpr', 'B', 'v2_fpr_pct', 'p2']
+  ];
+  cells.forEach(function (c) {
+    dash.draw(c[0], function (el) {
+      var d = dash.data('runs');
+      if (d.status === 'loading') { el.textContent = '—'; return; }
+      el.classList.remove('dash-skeleton');
+      if (d.status !== 'ok') { el.textContent = '—'; return; }
+      var r = d.data.find(function (x) { return x.run_id === c[1]; });
+      el.textContent = r ? fmt(r[c[2]], c[3]) : '—';
+    });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  function tipBox(el) {
+    var t = document.createElement('div');
+    t.className = 'gd-tip';
+    t.hidden = true;
+    el.appendChild(t);
+    return t;
+  }
+  function showTip(tip, el, lines, px, py) {
+    tip.replaceChildren();
+    lines.forEach(function (l, i) {
+      var div = document.createElement('div');
+      div.className = i === 0 ? 'gd-tip-h' : 'gd-tip-m';
+      div.textContent = l;
+      tip.appendChild(div);
+    });
+    tip.hidden = false;
+    var w = el.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+    var x = Math.min(Math.max(0, px + 12), Math.max(0, w - tw));
+    var y = Math.max(0, py - th - 8);
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+  }
+  function failMsg(el, d, what) {
+    el.replaceChildren();
+    var p = document.createElement('p');
+    p.className = 'gd-small';
+    p.textContent = d.status === 'error' ? what + '를 불러오지 못했습니다.' : '—';
+    el.appendChild(p);
+  }
+
+  // 시나리오별 경보율 (가로 막대 2개씩)
+  dash.draw('scen_chart', function (el) {
+    var d = dash.data('scenarios');
+    if (d.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    if (d.status !== 'ok') { failMsg(el, d, '시나리오 결과'); return; }
+    var run = window.gdScenRun || 'B';
+    var rows = d.data.filter(function (r) { return r.run_id === run && r.proposed_pct !== '' && r.label !== 'rule_test'; });
+    el.replaceChildren();
+    if (!rows.length) { failMsg(el, {status: 'empty'}, ''); return; }
+    var W = Math.max(300, el.clientWidth);
+    var svg = d3.select(el).append('svg').attr('width', W)
+      .attr('role', 'img').attr('aria-label', '시나리오별 경보율: 현재 규칙과 보완 규칙 비교');
+    var meas = svg.append('g');
+    var lw = 0;
+    rows.forEach(function (r) {
+      var t = meas.append('text').attr('class', 'gd-lbl').text(r.scenario_ko + ' · ' + r.label_ko);
+      lw = Math.max(lw, t.node().getComputedTextLength());
+    });
+    meas.remove();
+    lw = Math.min(lw + 14, W * 0.48);
+    var rowH = 36, top = 6, axisH = 26, right = 46;
+    var plotH = rows.length * rowH;
+    svg.attr('height', top + plotH + axisH);
+    var x = d3.scaleLinear().domain([0, 100]).range([lw, W - right]);
+    var y = d3.scaleBand().domain(rows.map(function (r) { return r.scenario; })).range([top, top + plotH]).paddingInner(0.22);
+    var keys = ['current_pct', 'proposed_pct'];
+    var inner = d3.scaleBand().domain(keys).range([0, y.bandwidth()]).padding(0.1);
+    var ticks = W < 460 ? [0, 50, 100] : [0, 25, 50, 75, 100];
+    svg.append('g').attr('class', 'gd-grid').selectAll('line').data(ticks).join('line')
+      .attr('x1', x).attr('x2', x).attr('y1', top).attr('y2', top + plotH);
+    svg.append('g').attr('class', 'gd-axis').attr('transform', 'translate(0,' + (top + plotH) + ')')
+      .call(d3.axisBottom(x).tickValues(ticks).tickFormat(function (v) { return v + '%'; }).tickSizeOuter(0));
+    var lab = svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'gd-lbl')
+      .attr('x', lw - 10).attr('y', function (r) { return y(r.scenario) + y.bandwidth() / 2; })
+      .attr('dy', '0.35em').attr('text-anchor', 'end');
+    lab.append('tspan').text(function (r) { return r.scenario_ko; });
+    lab.append('tspan').attr('class', 'gd-lbl-tag').text(function (r) { return ' · ' + r.label_ko; });
+    var g = svg.append('g').selectAll('g').data(rows).join('g')
+      .attr('transform', function (r) { return 'translate(0,' + y(r.scenario) + ')'; });
+    var bars = g.selectAll('rect.gd-bar').data(function (r) {
+      return keys.map(function (k, i) { return {k: k, i: i, v: +r[k], r: r}; });
+    }).join('rect').attr('class', 'gd-bar')
+      .attr('x', x(0)).attr('y', function (o) { return inner(o.k); }).attr('height', inner.bandwidth())
+      .attr('width', function (o) { return Math.max(o.v > 0 ? 2 : 0, x(o.v) - x(0)); })
+      .style('fill', function (o) { return dash.colors[o.i]; });
+    g.selectAll('text.gd-val').data(function (r) {
+      return keys.map(function (k) { return {k: k, v: +r[k]}; });
+    }).join('text').attr('class', 'gd-val')
+      .attr('x', function (o) { return x(o.v) + 4; }).attr('y', function (o) { return inner(o.k) + inner.bandwidth() / 2; })
+      .attr('dy', '0.35em').text(function (o) { return d3.format('.0f')(o.v) + '%'; });
+    var reduce = !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && !el.__gdAnimated) {
+      el.__gdAnimated = true;
+      bars.attr('width', 0).transition().duration(500).ease(d3.easeCubicOut)
+        .attr('width', function (o) { return Math.max(o.v > 0 ? 2 : 0, x(o.v) - x(0)); });
+    }
+    var tip = tipBox(el);
+    g.append('rect').attr('class', 'gd-hover').attr('x', 0).attr('width', W).attr('y', -rowH * 0.11).attr('height', rowH)
+      .on('mousemove', function (ev, r) {
+        var p = d3.pointer(ev, el);
+        showTip(tip, el, [r.scenario_ko + ' (' + r.label_ko + ')',
+          '쿼리 ' + d3.format(',')(+r.rows) + '건',
+          '현재 규칙 경보 ' + d3.format(',')(+r.alerts_current) + '건 (' + (+r.current_pct).toFixed(1) + '%) — ' + r.verdict,
+          '보완 규칙 경보 ' + d3.format(',')(+r.alerts_proposed) + '건 (' + (+r.proposed_pct).toFixed(1) + '%)'], p[0], p[1]);
+      })
+      .on('mouseleave', function () { tip.hidden = true; });
+  });
+
+  dash.draw('scen_body', function (tb) {
+    var d = dash.data('scenarios');
+    tb.replaceChildren();
+    if (d.status !== 'ok') return;
+    var run = window.gdScenRun || 'B';
+    d.data.filter(function (r) { return r.run_id === run; }).forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-key', encodeURIComponent(r.run_id) + ',' + encodeURIComponent(r.scenario));
+      [['scenario_ko'], ['label_ko'], ['rows', 'num', 'int'], ['alerts_current', 'num', 'int'], ['alerts_proposed', 'num', 'int'],
+       ['verdict'], ['expected_reasons', 'gd-mono'], ['actual_reasons', 'gd-mono']].forEach(function (c) {
+        var td = document.createElement('td');
+        var v = r[c[0]];
+        td.textContent = v === '' || v == null ? '—' : (c[2] === 'int' ? d3.format(',')(+v) : v);
+        if (c[1]) td.className = c[1];
+        if (c[0] === 'verdict') td.className = v === '오탐' || v === '미탐' ? 'gd-badc' : (v === '부분 탐지' ? 'gd-warnc' : '');
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  });
+
+  // 분당 쿼리·경보 (선)
+  dash.draw('minute_chart', function (el) {
+    var d = dash.data('per_minute');
+    if (d.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    if (d.status !== 'ok') { failMsg(el, d, '분당 집계'); return; }
+    var rows = d.data.map(function (r) {
+      return {m: +r.minute, total: +r.total, malicious: +r.malicious, cur: +r.alert_current, prop: +r.alert_proposed, nx: +r.nxdomain};
+    });
+    el.replaceChildren();
+    var W = Math.max(300, el.clientWidth), H = 300, m = {t: 10, r: 14, b: 30, l: 40};
+    var svg = d3.select(el).append('svg').attr('width', W).attr('height', H)
+      .attr('role', 'img').attr('aria-label', '30분 실행의 분당 전체 쿼리, 악성 쿼리, 현재 규칙 경보, 보완 규칙 경보');
+    var x = d3.scaleLinear().domain(d3.extent(rows, function (r) { return r.m; })).range([m.l, W - m.r]);
+    var ymax = d3.max(rows, function (r) { return r.total; }) || 1;
+    var y = d3.scaleLinear().domain([0, ymax]).nice().range([H - m.b, m.t]);
+    var yt = y.ticks(5);
+    svg.append('g').attr('class', 'gd-grid').selectAll('line').data(yt).join('line')
+      .attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    var ya = svg.append('g').attr('class', 'gd-axis').attr('transform', 'translate(' + m.l + ',0)')
+      .call(d3.axisLeft(y).tickValues(yt).tickSize(0).tickPadding(6));
+    ya.select('.domain').remove();
+    svg.append('g').attr('class', 'gd-axis').attr('transform', 'translate(0,' + (H - m.b) + ')')
+      .call(d3.axisBottom(x).ticks(W < 460 ? 5 : 10).tickFormat(function (v) { return v + '분'; }).tickSizeOuter(0));
+    var series = [['total', 0], ['malicious', 1], ['cur', 2], ['prop', 3]];
+    series.forEach(function (s) {
+      svg.append('path').datum(rows).attr('fill', 'none').style('stroke', dash.colors[s[1]]).attr('stroke-width', 2)
+        .attr('d', d3.line().x(function (r) { return x(r.m); }).y(function (r) { return y(r[s[0]]); }));
+    });
+    var rule = svg.append('line').attr('class', 'gd-rule').attr('y1', m.t).attr('y2', H - m.b).style('display', 'none');
+    var tip = tipBox(el);
+    svg.append('rect').attr('class', 'gd-hover').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b)
+      .on('mousemove', function (ev) {
+        var p = d3.pointer(ev, svg.node());
+        var mm = Math.round(x.invert(p[0]));
+        var r = rows.find(function (q) { return q.m === mm; });
+        if (!r) return;
+        rule.attr('x1', x(r.m)).attr('x2', x(r.m)).style('display', null);
+        var pe = d3.pointer(ev, el);
+        showTip(tip, el, [r.m + '분째', '전체 쿼리 ' + r.total, '악성 쿼리 ' + r.malicious + ' (NXDOMAIN ' + r.nx + ')',
+          '현재 규칙 경보 ' + r.cur, '보완 규칙 경보 ' + r.prop], pe[0], pe[1]);
+      })
+      .on('mouseleave', function () { tip.hidden = true; rule.style('display', 'none'); });
+  });
+
+  function table(name, source, key, cols, cls) {
+    dash.draw(name, function (tb) {
+      var d = dash.data(source);
+      tb.replaceChildren();
+      if (d.status !== 'ok') return;
+      d.data.forEach(function (r) {
+        var tr = document.createElement('tr');
+        tr.setAttribute('data-key', encodeURIComponent(r[key]));
+        cols.forEach(function (c) {
+          var td = document.createElement('td');
+          var v = r[c[0]];
+          td.textContent = v === '' || v == null ? '—' : (c[2] === 'int' ? d3.format(',')(+v) : v);
+          td.className = (c[1] || '') + (cls ? ' ' + (cls(c[0], v, r) || '') : '');
+          tr.appendChild(td);
+        });
+        tb.appendChild(tr);
+      });
+    });
+  }
+  table('profile_body', 'profiles', 'src_ip', [
+    ['src_ip', 'gd-mono'], ['role'], ['queries', 'num', 'int'], ['unique', 'num', 'int'], ['nxdomain_pct', 'num'], ['txt_pct', 'num'],
+    ['avg_len', 'num'], ['max_len', 'num'], ['entropy', 'num'], ['max_q_15s', 'num'], ['top_domain', 'gd-mono'],
+    ['interval_mean', 'num'], ['interval_cv', 'num'], ['bytes_out_per_flow', 'num'], ['alerts_current', 'num', 'int']
+  ]);
+  table('signal_body', 'signals', 'id', [['item', 'wrap'], ['expected', 'wrap'], ['measured', 'wrap'], ['result']],
+    function (f, v) { return f === 'result' ? (v === '일치' || v === '재현' ? 'gd-good' : 'gd-badc') : ''; });
+  table('run_body', 'runs', 'run_id', [
+    ['run_name'], ['capture'], ['dnsmasq_conf'], ['total_rows', 'num', 'int'], ['sent', 'num', 'int'], ['os_noise', 'num', 'int'],
+    ['dnsmasq_queries', 'num', 'int'], ['csv_rows', 'num', 'int'], ['counts_match'], ['rule_mismatch', 'num', 'int'],
+    ['recall_pct', 'num'], ['fpr_pct', 'num'], ['v2_recall_pct', 'num'], ['v2_fpr_pct', 'num'], ['detector_rows_per_s', 'num', 'int']
+  ], function (f, v) { return f === 'counts_match' ? (v === '일치' ? 'gd-good' : (v ? 'gd-badc' : '')) : ''; });
+})();
+</script>
