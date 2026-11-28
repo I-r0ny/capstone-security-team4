@@ -1,0 +1,24 @@
+[1] 규칙 일치 검사  대상 382행 → 불일치 0행
+
+[2] 혼동 행렬 (쿼리 단위, malicious vs benign)
+     TP 54  FP 4  FN 35  TN 286
+     정밀도 0.931  재현율(탐지율) 0.607  오탐률(FPR) 0.0138  F1 0.735
+
+[3] 시나리오별
+     scenario              label           행    경보     경보율    명세일치  실제 reasons
+     c2_beacon             malicious      20    20  100.0%    20/20   SUSPICIOUS_TLD×20
+     dga_nxdomain          malicious      30     0    0.0%    30/30   NONE×30
+     dns_tunnel            malicious      20    20  100.0%    20/20   LONG_DOMAIN×20
+     dns_tunnel_susp_tld   malicious       8     8  100.0%     8/8    LONG_DOMAIN|SUSPICIOUS_TLD×8
+     susp_tld_random       malicious       6     6  100.0%     6/6    SUSPICIOUS_TLD×6
+     typosquat             malicious       5     0    0.0%     5/5    NONE×5
+     benign_fp_tld         benign          3     3  100.0%     3/3    SUSPICIOUS_TLD×3
+     benign_popular        benign        284     0    0.0%   284/284  NONE×284
+     benign_ptr            benign          2     0    0.0%     2/2    NONE×2
+     root_ns_query         benign          1     1  100.0%     1/1    EMPTY_DOMAIN×1
+     boundary_label63      rule_test       1     0    0.0%     1/1    NONE×1
+     boundary_len100       rule_test       1     0    0.0%     1/1    NONE×1
+     boundary_len101       rule_test       1     1  100.0%     1/1    LONG_DOMAIN×1
+
+[4] 출력 CSV 수식 주입 위험 셀: 0개
+evaluate exit=0

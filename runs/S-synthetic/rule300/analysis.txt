@@ -1,0 +1,21 @@
+[분석] rule300/syn_alerts.csv  399행  2026-11-20T09:00:00.074+09:00 ~ 2026-11-20T09:04:59.704+09:00
+
+ 출발지 프로파일
+  src                쿼리    고유   NX비율   TXT    평균길이   최대    엔트로피   15s최대          반복도메인 주기(CV) ↑bytes/flow
+  192.168.56.20      58    33    0.0   0.0    21.8  101    1.09      17         45.58s(0.543)        None
+  192.168.56.21      43    26    0.0   0.0    15.5   29     1.1       9         41.46s(0.825)        None
+  192.168.56.22      56    26    0.0   0.0    14.8   29    1.07      10         19.75s(0.712)        None
+  192.168.56.23      20     1    0.0   0.0      20   20    2.86       2          15.0s(0.018)        None
+  192.168.56.24      30    30    1.0   0.0    15.7   18    3.12      30                     -        None
+  192.168.56.25      28    28    0.0 0.714   146.5  185    4.54       9                     -        None
+  192.168.56.26      72    32    0.0   0.0    15.5   29     0.9      11          36.1s(0.756)        None
+  192.168.56.27      92    32    0.0   0.0    14.7   29    0.92      16         20.81s(1.204)        None
+
+ 시나리오 신호: {"c2_beacon": {"n": 20, "interval_mean": 15.005, "interval_sd": 0.278, "interval_min": 14.544, "interval_max": 15.445, "rcode": {"NOERROR": 20}}, "dga_nxdomain": {"n": 30, "bursts": [{"count": 30, "span_s": 14.6}], "unique_names": 30, "rcode": {"NXDOMAIN": 30}, "avg_entropy": 3.12}, "dns_tunnel": {"n": 20, "len_min": 118, "len_max": 185, "label_len_min": 40, "label_len_max": 63, "avg_entropy": 4.53, "qtype": {"A": 8, "TXT": 12}, "rcode": {"NOERROR": 20}}, "dns_tunnel_susp_tld": {"n": 8, "len_min": 111, "len_max": 174, "label_len_min": 41, "label_len_max": 62, "avg_entropy": 4.57, "qtype": {"TXT": 8}, "rcode": {"NOERROR": 8}}, "benign_popular": {"n": 284, "rcode": {"NOERROR": 284}, "avg_entropy": 0.84, "max_len": 29}}
+
+ 규칙[current] TP 54 FP 4 FN 35 TN 286  정밀도 0.931 재현율 0.6067 FPR 0.01379
+
+ 규칙[proposed] TP 80 FP 0 FN 9 TN 290  정밀도 1.0 재현율 0.8989 FPR 0.0
+ 보완 규칙 오탐 예: []
+
+ → rule300/analysis.json

@@ -1,0 +1,23 @@
+[분석] runs/B-20261127-0019-1800s/dns_alerts.csv  6104행  2026-11-27T00:19:54.678+09:00 ~ 2026-11-27T00:49:54.027+09:00
+
+ 출발지 프로파일
+  src                쿼리    고유   NX비율   TXT    평균길이   최대    엔트로피   15s최대          반복도메인 주기(CV) ↑bytes/flow
+  192.168.56.20     629    50    0.0   0.0    15.1  101    1.01      18         22.79s(0.937)        56.1
+  192.168.56.21    1276    61    0.0   0.0    14.6   29    0.86      29          9.72s(0.969)        55.6
+  192.168.56.22    1262    67    0.0   0.0    14.6   29    0.83      30          9.71s(0.989)        55.6
+  192.168.56.23     120     1    0.0   0.0      20   20    3.42       2         14.99s(0.017)        61.0
+  192.168.56.24     180   180    1.0   0.0    15.1   19    3.05      30                     -        56.1
+  192.168.56.25     173   173  0.509 0.786   146.0  199    4.51      13                     -       187.0
+  192.168.56.26    1193    59    0.0   0.0    14.8   29    0.85      28         11.52s(0.961)        55.8
+  192.168.56.27    1271    64    0.0   0.0    14.7   29    0.88      31          9.48s(1.005)        55.8
+
+ 시나리오 신호: {"c2_beacon": {"n": 120, "interval_mean": 14.989, "interval_sd": 0.261, "interval_min": 14.5, "interval_max": 15.501, "rcode": {"NOERROR": 120}}, "dga_nxdomain": {"n": 180, "bursts": [{"count": 30, "span_s": 14.43}, {"count": 30, "span_s": 14.43}, {"count": 30, "span_s": 14.24}, {"count": 30, "span_s": 14.87}, {"count": 30, "span_s": 14.92}, {"count": 30, "span_s": 14.2}], "unique_names": 180, "rcode": {"NXDOMAIN": 180}, "avg_entropy": 3.05}, "dns_tunnel": {"n": 125, "len_min": 104, "len_max": 199, "label_len_min": 40, "label_len_max": 63, "avg_entropy": 4.5, "qtype": {"A": 37, "TXT": 88}, "rcode": {"NOERROR": 37, "NXDOMAIN": 88}}, "dns_tunnel_susp_tld": {"n": 48, "len_min": 104, "len_max": 197, "label_len_min": 41, "label_len_max": 63, "avg_entropy": 4.54, "qtype": {"TXT": 48}, "rcode": {"NOERROR": 48}}, "benign_popular": {"n": 5388, "rcode": {"NOERROR": 5388}, "avg_entropy": 0.81, "max_len": 29}}
+
+ dnsmasq: {"query_lines": 6104, "forwarded": 658, "config_answers": 632, "leaked_malicious_names": 0, "leaked_queries": 0, "leaked_by_scenario": {}, "leak_examples": []}
+
+ 규칙[current] TP 329 FP 72 FN 210 TN 5424  정밀도 0.8204 재현율 0.6104 FPR 0.0131
+
+ 규칙[proposed] TP 485 FP 0 FN 54 TN 5496  정밀도 1.0 재현율 0.8998 FPR 0.0
+ 보완 규칙 오탐 예: []
+
+ → runs/B-20261127-0019-1800s/analysis.json

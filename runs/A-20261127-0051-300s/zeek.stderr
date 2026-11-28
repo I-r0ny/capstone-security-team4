@@ -1,0 +1,4 @@
+<params>, line 1: listening on enp0s8
+
+1795708589.104886 <params>, line 1: received termination signal
+1795708589.104886 <params>, line 1: 764 packets received on interface enp0s8, 0 (0.00%) dropped, 0 (0.00%) not processed

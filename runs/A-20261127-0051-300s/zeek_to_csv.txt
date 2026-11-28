@@ -1,0 +1,6 @@
+[zeek_to_csv] runs/A-20261127-0051-300s/dns.log: 382행 (JSON)
+  응답 서버별: 192.168.56.10=382
+  --server-ip 192.168.56.10 필터 후 382행
+  응답코드: {'NOERROR': 340, 'NXDOMAIN': 42}
+  정답 부착 382/382행 (manifest 382건 중 382건 매칭), unlabeled 0행
+  → runs/A-20261127-0051-300s/dns_logs.csv (382행)

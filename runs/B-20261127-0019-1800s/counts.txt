@@ -1,0 +1,6 @@
+run_queries 전송      : 6038
+OS 소음 전송(os_noise): 66
+dnsmasq query[ 건수   : 6104
+Zeek dns.log 행       : 6104
+zeek_to_csv 변환 행   : 6104
+→ 일치 (전송+소음 = dnsmasq = 변환)

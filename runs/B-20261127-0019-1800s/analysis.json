@@ -1,0 +1,783 @@
+{
+ "rows": 6104,
+ "start": "2026-11-27T00:19:54.678+09:00",
+ "end": "2026-11-27T00:49:54.027+09:00",
+ "profiles": {
+  "192.168.56.20": {
+   "queries": 629,
+   "unique": 50,
+   "labels": {
+    "benign": 560,
+    "unlabeled": 66,
+    "rule_test": 3
+   },
+   "scenarios": {
+    "benign_popular": 542,
+    "unlabeled": 66,
+    "root_ns_query": 18,
+    "boundary_len100": 1,
+    "boundary_label63": 1,
+    "boundary_len101": 1
+   },
+   "nxdomain_ratio": 0.0,
+   "txt_ratio": 0.0,
+   "avg_len": 15.1,
+   "max_len": 101,
+   "avg_left_entropy": 1.01,
+   "max_q_15s": 18,
+   "top_domain": "ssl.pstatic.net",
+   "top_count": 79,
+   "top_interval_mean": 22.79,
+   "top_interval_cv": 0.937,
+   "alerts_current": 19,
+   "conn_flows": 629,
+   "bytes_out": 35257,
+   "bytes_in": 44736,
+   "bytes_out_per_flow": 56.1
+  },
+  "192.168.56.21": {
+   "queries": 1276,
+   "unique": 61,
+   "labels": {
+    "benign": 1258,
+    "malicious": 18
+   },
+   "scenarios": {
+    "benign_popular": 1234,
+    "benign_fp_tld": 17,
+    "typosquat": 9,
+    "susp_tld_random": 9,
+    "benign_ptr": 7
+   },
+   "nxdomain_ratio": 0.0,
+   "txt_ratio": 0.0,
+   "avg_len": 14.6,
+   "max_len": 29,
+   "avg_left_entropy": 0.86,
+   "max_q_15s": 29,
+   "top_domain": "ssl.pstatic.net",
+   "top_count": 185,
+   "top_interval_mean": 9.72,
+   "top_interval_cv": 0.969,
+   "alerts_current": 26,
+   "conn_flows": 1275,
+   "bytes_out": 70923,
+   "bytes_in": 84241,
+   "bytes_out_per_flow": 55.6
+  },
+  "192.168.56.22": {
+   "queries": 1262,
+   "unique": 67,
+   "labels": {
+    "benign": 1243,
+    "malicious": 19
+   },
+   "scenarios": {
+    "benign_popular": 1219,
+    "benign_fp_tld": 14,
+    "susp_tld_random": 13,
+    "benign_ptr": 10,
+    "typosquat": 6
+   },
+   "nxdomain_ratio": 0.0,
+   "txt_ratio": 0.0,
+   "avg_len": 14.6,
+   "max_len": 29,
+   "avg_left_entropy": 0.83,
+   "max_q_15s": 30,
+   "top_domain": "ssl.pstatic.net",
+   "top_count": 185,
+   "top_interval_mean": 9.71,
+   "top_interval_cv": 0.989,
+   "alerts_current": 27,
+   "conn_flows": 1262,
+   "bytes_out": 70135,
+   "bytes_in": 82888,
+   "bytes_out_per_flow": 55.6
+  },
+  "192.168.56.23": {
+   "queries": 120,
+   "unique": 1,
+   "labels": {
+    "malicious": 120
+   },
+   "scenarios": {
+    "c2_beacon": 120
+   },
+   "nxdomain_ratio": 0.0,
+   "txt_ratio": 0.0,
+   "avg_len": 20,
+   "max_len": 20,
+   "avg_left_entropy": 3.42,
+   "max_q_15s": 2,
+   "top_domain": "9f3adb503872.c2.test",
+   "top_count": 120,
+   "top_interval_mean": 14.99,
+   "top_interval_cv": 0.017,
+   "alerts_current": 120,
+   "conn_flows": 120,
+   "bytes_out": 7320,
+   "bytes_in": 7800,
+   "bytes_out_per_flow": 61.0
+  },
+  "192.168.56.24": {
+   "queries": 180,
+   "unique": 180,
+   "labels": {
+    "malicious": 180
+   },
+   "scenarios": {
+    "dga_nxdomain": 180
+   },
+   "nxdomain_ratio": 1.0,
+   "txt_ratio": 0.0,
+   "avg_len": 15.1,
+   "max_len": 19,
+   "avg_left_entropy": 3.05,
+   "max_q_15s": 30,
+   "top_domain": "rqhzvzmzihx.com",
+   "top_count": 1,
+   "top_interval_mean": null,
+   "top_interval_cv": null,
+   "alerts_current": 0,
+   "conn_flows": 180,
+   "bytes_out": 10101,
+   "bytes_in": 7941,
+   "bytes_out_per_flow": 56.1
+  },
+  "192.168.56.25": {
+   "queries": 173,
+   "unique": 173,
+   "labels": {
+    "malicious": 173
+   },
+   "scenarios": {
+    "dns_tunnel": 125,
+    "dns_tunnel_susp_tld": 48
+   },
+   "nxdomain_ratio": 0.509,
+   "txt_ratio": 0.786,
+   "avg_len": 146.0,
+   "max_len": 199,
+   "avg_left_entropy": 4.51,
+   "max_q_15s": 13,
+   "top_domain": "427iifeadotqh5ikzwxjcyrg3rhst6lild7hnbgftxa4436pg6wvkxebpfz7",
+   "top_count": 1,
+   "top_interval_mean": null,
+   "top_interval_cv": null,
+   "alerts_current": 173,
+   "conn_flows": 173,
+   "bytes_out": 32352,
+   "bytes_in": 30868,
+   "bytes_out_per_flow": 187.0
+  },
+  "192.168.56.26": {
+   "queries": 1193,
+   "unique": 59,
+   "labels": {
+    "benign": 1183,
+    "malicious": 10
+   },
+   "scenarios": {
+    "benign_popular": 1161,
+    "benign_fp_tld": 13,
+    "benign_ptr": 9,
+    "typosquat": 6,
+    "susp_tld_random": 4
+   },
+   "nxdomain_ratio": 0.0,
+   "txt_ratio": 0.0,
+   "avg_len": 14.8,
+   "max_len": 29,
+   "avg_left_entropy": 0.85,
+   "max_q_15s": 28,
+   "top_domain": "ssl.pstatic.net",
+   "top_count": 156,
+   "top_interval_mean": 11.52,
+   "top_interval_cv": 0.961,
+   "alerts_current": 17,
+   "conn_flows": 1193,
+   "bytes_out": 66562,
+   "bytes_in": 78651,
+   "bytes_out_per_flow": 55.8
+  },
+  "192.168.56.27": {
+   "queries": 1271,
+   "unique": 64,
+   "labels": {
+    "benign": 1252,
+    "malicious": 19
+   },
+   "scenarios": {
+    "benign_popular": 1232,
+    "benign_fp_tld": 10,
+    "susp_tld_random": 10,
+    "benign_ptr": 10,
+    "typosquat": 9
+   },
+   "nxdomain_ratio": 0.0,
+   "txt_ratio": 0.0,
+   "avg_len": 14.7,
+   "max_len": 29,
+   "avg_left_entropy": 0.88,
+   "max_q_15s": 31,
+   "top_domain": "ssl.pstatic.net",
+   "top_count": 188,
+   "top_interval_mean": 9.48,
+   "top_interval_cv": 1.005,
+   "alerts_current": 20,
+   "conn_flows": 1270,
+   "bytes_out": 70834,
+   "bytes_in": 84203,
+   "bytes_out_per_flow": 55.8
+  }
+ },
+ "signals": {
+  "c2_beacon": {
+   "n": 120,
+   "interval_mean": 14.989,
+   "interval_sd": 0.261,
+   "interval_min": 14.5,
+   "interval_max": 15.501,
+   "rcode": {
+    "NOERROR": 120
+   }
+  },
+  "dga_nxdomain": {
+   "n": 180,
+   "bursts": [
+    {
+     "count": 30,
+     "span_s": 14.43
+    },
+    {
+     "count": 30,
+     "span_s": 14.43
+    },
+    {
+     "count": 30,
+     "span_s": 14.24
+    },
+    {
+     "count": 30,
+     "span_s": 14.87
+    },
+    {
+     "count": 30,
+     "span_s": 14.92
+    },
+    {
+     "count": 30,
+     "span_s": 14.2
+    }
+   ],
+   "unique_names": 180,
+   "rcode": {
+    "NXDOMAIN": 180
+   },
+   "avg_entropy": 3.05
+  },
+  "dns_tunnel": {
+   "n": 125,
+   "len_min": 104,
+   "len_max": 199,
+   "label_len_min": 40,
+   "label_len_max": 63,
+   "avg_entropy": 4.5,
+   "qtype": {
+    "A": 37,
+    "TXT": 88
+   },
+   "rcode": {
+    "NOERROR": 37,
+    "NXDOMAIN": 88
+   }
+  },
+  "dns_tunnel_susp_tld": {
+   "n": 48,
+   "len_min": 104,
+   "len_max": 197,
+   "label_len_min": 41,
+   "label_len_max": 63,
+   "avg_entropy": 4.54,
+   "qtype": {
+    "TXT": 48
+   },
+   "rcode": {
+    "NOERROR": 48
+   }
+  },
+  "benign_popular": {
+   "n": 5388,
+   "rcode": {
+    "NOERROR": 5388
+   },
+   "avg_entropy": 0.81,
+   "max_len": 29
+  }
+ },
+ "dnsmasq": {
+  "query_lines": 6104,
+  "forwarded": 658,
+  "config_answers": 632,
+  "leaked_malicious_names": 0,
+  "leaked_queries": 0,
+  "leaked_by_scenario": {},
+  "leak_examples": []
+ },
+ "rules": {
+  "current": {
+   "TP": 329,
+   "FP": 72,
+   "FN": 210,
+   "TN": 5424,
+   "precision": 0.8204,
+   "recall": 0.6104,
+   "fpr": 0.0131,
+   "f1": 0.7,
+   "unlabeled": 66,
+   "unlabeled_flagged": 0,
+   "by_scenario": {
+    "benign_popular": {
+     "label": "benign",
+     "rows": 5388,
+     "flagged": 0
+    },
+    "c2_beacon": {
+     "label": "malicious",
+     "rows": 120,
+     "flagged": 120
+    },
+    "unlabeled": {
+     "label": "unlabeled",
+     "rows": 66,
+     "flagged": 0
+    },
+    "typosquat": {
+     "label": "malicious",
+     "rows": 30,
+     "flagged": 0
+    },
+    "benign_fp_tld": {
+     "label": "benign",
+     "rows": 54,
+     "flagged": 54
+    },
+    "benign_ptr": {
+     "label": "benign",
+     "rows": 36,
+     "flagged": 0
+    },
+    "root_ns_query": {
+     "label": "benign",
+     "rows": 18,
+     "flagged": 18
+    },
+    "susp_tld_random": {
+     "label": "malicious",
+     "rows": 36,
+     "flagged": 36
+    },
+    "dns_tunnel_susp_tld": {
+     "label": "malicious",
+     "rows": 48,
+     "flagged": 48
+    },
+    "dga_nxdomain": {
+     "label": "malicious",
+     "rows": 180,
+     "flagged": 0
+    },
+    "dns_tunnel": {
+     "label": "malicious",
+     "rows": 125,
+     "flagged": 125
+    },
+    "boundary_len100": {
+     "label": "rule_test",
+     "rows": 1,
+     "flagged": 0
+    },
+    "boundary_label63": {
+     "label": "rule_test",
+     "rows": 1,
+     "flagged": 0
+    },
+    "boundary_len101": {
+     "label": "rule_test",
+     "rows": 1,
+     "flagged": 1
+    }
+   }
+  },
+  "proposed": {
+   "TP": 485,
+   "FP": 0,
+   "FN": 54,
+   "TN": 5496,
+   "precision": 1.0,
+   "recall": 0.8998,
+   "fpr": 0.0,
+   "f1": 0.9473,
+   "unlabeled": 66,
+   "unlabeled_flagged": 0,
+   "by_scenario": {
+    "benign_popular": {
+     "label": "benign",
+     "rows": 5388,
+     "flagged": 0
+    },
+    "c2_beacon": {
+     "label": "malicious",
+     "rows": 120,
+     "flagged": 120
+    },
+    "unlabeled": {
+     "label": "unlabeled",
+     "rows": 66,
+     "flagged": 0
+    },
+    "typosquat": {
+     "label": "malicious",
+     "rows": 30,
+     "flagged": 30
+    },
+    "benign_fp_tld": {
+     "label": "benign",
+     "rows": 54,
+     "flagged": 0
+    },
+    "benign_ptr": {
+     "label": "benign",
+     "rows": 36,
+     "flagged": 0
+    },
+    "root_ns_query": {
+     "label": "benign",
+     "rows": 18,
+     "flagged": 0
+    },
+    "susp_tld_random": {
+     "label": "malicious",
+     "rows": 36,
+     "flagged": 36
+    },
+    "dns_tunnel_susp_tld": {
+     "label": "malicious",
+     "rows": 48,
+     "flagged": 48
+    },
+    "dga_nxdomain": {
+     "label": "malicious",
+     "rows": 180,
+     "flagged": 126
+    },
+    "dns_tunnel": {
+     "label": "malicious",
+     "rows": 125,
+     "flagged": 125
+    },
+    "boundary_len100": {
+     "label": "rule_test",
+     "rows": 1,
+     "flagged": 0
+    },
+    "boundary_label63": {
+     "label": "rule_test",
+     "rows": 1,
+     "flagged": 0
+    },
+    "boundary_len101": {
+     "label": "rule_test",
+     "rows": 1,
+     "flagged": 1
+    }
+   }
+  },
+  "proposed_reason_counts": {
+   "SUSPICIOUS_TLD": 204,
+   "TYPOSQUAT": 21,
+   "IDN_HOMOGRAPH": 9,
+   "PERIODIC_BEACON": 115,
+   "LONG_DOMAIN": 174,
+   "NXDOMAIN_BURST": 134,
+   "TUNNEL_PATTERN": 144
+  },
+  "proposed_fp_examples": []
+ },
+ "per_minute": [
+  {
+   "minute": 0,
+   "benign": 207,
+   "alert_current": 6,
+   "alert_proposed": 5,
+   "nxdomain": 0,
+   "malicious": 5,
+   "unlabeled": 3
+  },
+  {
+   "minute": 1,
+   "benign": 184,
+   "alert_current": 8,
+   "alert_proposed": 5,
+   "nxdomain": 0,
+   "malicious": 5,
+   "unlabeled": 1
+  },
+  {
+   "minute": 2,
+   "benign": 161,
+   "alert_current": 14,
+   "alert_proposed": 12,
+   "nxdomain": 0,
+   "malicious": 12,
+   "unlabeled": 3
+  },
+  {
+   "minute": 3,
+   "benign": 162,
+   "alert_current": 8,
+   "alert_proposed": 9,
+   "nxdomain": 0,
+   "malicious": 9,
+   "unlabeled": 2
+  },
+  {
+   "minute": 4,
+   "malicious": 51,
+   "alert_current": 25,
+   "alert_proposed": 42,
+   "nxdomain": 40,
+   "benign": 160,
+   "unlabeled": 3
+  },
+  {
+   "minute": 5,
+   "unlabeled": 3,
+   "alert_current": 8,
+   "alert_proposed": 7,
+   "nxdomain": 0,
+   "benign": 213,
+   "malicious": 7
+  },
+  {
+   "minute": 6,
+   "benign": 202,
+   "alert_current": 8,
+   "alert_proposed": 27,
+   "nxdomain": 30,
+   "malicious": 36,
+   "rule_test": 1,
+   "unlabeled": 2
+  },
+  {
+   "minute": 7,
+   "benign": 200,
+   "alert_current": 13,
+   "alert_proposed": 11,
+   "nxdomain": 4,
+   "malicious": 11,
+   "unlabeled": 2
+  },
+  {
+   "minute": 8,
+   "benign": 164,
+   "alert_current": 13,
+   "alert_proposed": 12,
+   "nxdomain": 0,
+   "malicious": 12,
+   "unlabeled": 2
+  },
+  {
+   "minute": 9,
+   "benign": 155,
+   "alert_current": 11,
+   "alert_proposed": 12,
+   "nxdomain": 3,
+   "malicious": 12,
+   "unlabeled": 2
+  },
+  {
+   "minute": 10,
+   "benign": 162,
+   "alert_current": 6,
+   "alert_proposed": 5,
+   "nxdomain": 6,
+   "malicious": 11,
+   "unlabeled": 2
+  },
+  {
+   "minute": 11,
+   "benign": 174,
+   "alert_current": 15,
+   "alert_proposed": 35,
+   "nxdomain": 29,
+   "malicious": 38,
+   "unlabeled": 2
+  },
+  {
+   "minute": 12,
+   "malicious": 11,
+   "alert_current": 11,
+   "alert_proposed": 11,
+   "nxdomain": 6,
+   "benign": 175,
+   "unlabeled": 3
+  },
+  {
+   "minute": 13,
+   "benign": 206,
+   "alert_current": 14,
+   "alert_proposed": 11,
+   "nxdomain": 3,
+   "malicious": 11,
+   "unlabeled": 2
+  },
+  {
+   "minute": 14,
+   "benign": 235,
+   "alert_current": 12,
+   "alert_proposed": 11,
+   "nxdomain": 4,
+   "malicious": 11,
+   "unlabeled": 2
+  },
+  {
+   "minute": 15,
+   "benign": 211,
+   "alert_current": 9,
+   "alert_proposed": 11,
+   "nxdomain": 0,
+   "malicious": 11,
+   "unlabeled": 2
+  },
+  {
+   "minute": 16,
+   "benign": 194,
+   "alert_current": 23,
+   "alert_proposed": 20,
+   "nxdomain": 7,
+   "malicious": 20,
+   "unlabeled": 2,
+   "rule_test": 1
+  },
+  {
+   "minute": 17,
+   "benign": 179,
+   "alert_current": 14,
+   "alert_proposed": 31,
+   "nxdomain": 32,
+   "malicious": 39,
+   "unlabeled": 2,
+   "rule_test": 1
+  },
+  {
+   "minute": 18,
+   "benign": 155,
+   "alert_current": 7,
+   "alert_proposed": 6,
+   "nxdomain": 0,
+   "malicious": 6,
+   "unlabeled": 2
+  },
+  {
+   "minute": 19,
+   "benign": 173,
+   "alert_current": 16,
+   "alert_proposed": 14,
+   "nxdomain": 3,
+   "malicious": 14,
+   "unlabeled": 3
+  },
+  {
+   "minute": 20,
+   "benign": 195,
+   "alert_current": 17,
+   "alert_proposed": 17,
+   "nxdomain": 5,
+   "malicious": 17,
+   "unlabeled": 1
+  },
+  {
+   "minute": 21,
+   "benign": 180,
+   "alert_current": 16,
+   "alert_proposed": 36,
+   "nxdomain": 38,
+   "malicious": 45,
+   "unlabeled": 3
+  },
+  {
+   "minute": 22,
+   "benign": 134,
+   "alert_current": 10,
+   "alert_proposed": 8,
+   "nxdomain": 0,
+   "malicious": 8,
+   "unlabeled": 1
+  },
+  {
+   "minute": 23,
+   "benign": 197,
+   "alert_current": 15,
+   "alert_proposed": 14,
+   "nxdomain": 0,
+   "malicious": 14,
+   "unlabeled": 2
+  },
+  {
+   "minute": 24,
+   "benign": 185,
+   "alert_current": 16,
+   "alert_proposed": 15,
+   "nxdomain": 4,
+   "malicious": 15,
+   "unlabeled": 1
+  },
+  {
+   "minute": 25,
+   "benign": 160,
+   "alert_current": 20,
+   "alert_proposed": 16,
+   "nxdomain": 7,
+   "malicious": 16,
+   "unlabeled": 2
+  },
+  {
+   "minute": 26,
+   "benign": 186,
+   "alert_current": 19,
+   "alert_proposed": 19,
+   "nxdomain": 8,
+   "malicious": 25,
+   "unlabeled": 3
+  },
+  {
+   "minute": 27,
+   "unlabeled": 3,
+   "alert_current": 13,
+   "alert_proposed": 30,
+   "nxdomain": 28,
+   "malicious": 33,
+   "benign": 186
+  },
+  {
+   "minute": 28,
+   "malicious": 23,
+   "alert_current": 23,
+   "alert_proposed": 23,
+   "nxdomain": 8,
+   "benign": 196,
+   "unlabeled": 1
+  },
+  {
+   "minute": 29,
+   "benign": 205,
+   "alert_current": 12,
+   "alert_proposed": 11,
+   "nxdomain": 3,
+   "malicious": 11,
+   "unlabeled": 4
+  }
+ ]
+}
