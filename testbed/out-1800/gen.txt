@@ -1,0 +1,15 @@
+[live] out-1800/manifest.csv (6038건, 1800초) + out-1800/guard-lab-domains.conf
+  benign_popular         5388  (benign, 기대 NONE)
+  benign_ptr               36  (benign, 기대 NONE)
+  benign_fp_tld            54  (benign, 기대 SUSPICIOUS_TLD)
+  root_ns_query            18  (benign, 기대 EMPTY_DOMAIN)
+  susp_tld_random          36  (malicious, 기대 SUSPICIOUS_TLD)
+  c2_beacon               120  (malicious, 기대 SUSPICIOUS_TLD)
+  dns_tunnel              125  (malicious, 기대 LONG_DOMAIN)
+  dns_tunnel_susp_tld      48  (malicious, 기대 LONG_DOMAIN|SUSPICIOUS_TLD)
+  dga_nxdomain            180  (malicious, 기대 NONE)
+  typosquat                30  (malicious, 기대 NONE)
+  boundary_len100           1  (rule_test, 기대 NONE)
+  boundary_len101           1  (rule_test, 기대 LONG_DOMAIN)
+  boundary_label63          1  (rule_test, 기대 NONE)
+  합계                    6038
