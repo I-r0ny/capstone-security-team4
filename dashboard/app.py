@@ -1,8 +1,6 @@
 import os
-import random
 import sys
 import time
-from datetime import datetime
 from pathlib import Path
 import altair as alt
 import pandas as pd
@@ -50,47 +48,12 @@ menu = st.sidebar.radio(
 	["실시간 트래픽 모니터링", "악성 도메인 차단 목록", "시스템 로그 분석"]
 )
 
+# --- 로그 파일 변경 주기적 반영 (자동 새로고침) ---
 st.sidebar.divider()
-st.sidebar.subheader("⏱️ 실시간 로그 시뮬레이션")
+st.sidebar.subheader("로그 자동 갱신")
 
 auto_refresh = st.sidebar.checkbox("자동 새로고침 활성화", value=False)
 refresh_interval = st.sidebar.slider("갱신 주기 (초)", min_value=2, max_value=15, value=5)
-simulate_once = st.sidebar.button("실시간 로그 1건 시뮬레이션 추가")
-
-if simulate_once:
-	dns_target = resolve_data_file("dns_alerts.csv") if resolve_data_file("dns_alerts.csv").exists() else resolve_data_file("dns_logs.csv")
-	if dns_target.exists():
-		cur_df = pd.read_csv(dns_target)
-		now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-		sample_candidates = [
-			("check-update-security.test", "A", "NXDOMAIN", 1, "SUSPICIOUS_TLD"),
-			("auth-token-sync-99x.example.invalid", "TXT", "NXDOMAIN", 1, "HIGH_ENTROPY"),
-			("portal.local-service.lan", "A", "NOERROR", 0, "NONE"),
-		]
-		q_name, q_type, r_code, susp, reason = random.choice(sample_candidates)
-
-		new_row = {col: "" for col in cur_df.columns}
-		if "timestamp" in new_row:
-			new_row["timestamp"] = now_str
-		elif "ts" in new_row:
-			new_row["ts"] = now_str
-		if "query_name" in new_row:
-			new_row["query_name"] = q_name
-		if "query_type" in new_row:
-			new_row["query_type"] = q_type
-		if "response_code" in new_row:
-			new_row["response_code"] = r_code
-		elif "rcode" in new_row:
-			new_row["rcode"] = r_code
-		if "suspicious" in new_row:
-			new_row["suspicious"] = susp
-		if "reasons" in new_row:
-			new_row["reasons"] = reason
-
-		updated_df = pd.concat([cur_df, pd.DataFrame([new_row])], ignore_index=True)
-		updated_df.to_csv(dns_target, index=False)
-		st.sidebar.success(f"로그 추가 완료 ({q_name})")
-		st.rerun()
 
 # 실시간 트래픽 모니터링
 if menu == "실시간 트래픽 모니터링":
@@ -110,7 +73,6 @@ if menu == "실시간 트래픽 모니터링":
 		else:
 			alert_count = 0
 
-		# 위험도 관련 탐지 추가 예정
 		st.subheader("탐지 현황 요약")
 		col1, col2, col3, col4 = st.columns(4)
 		col1.metric(label="전체 DNS 로그", value=f"{total_dns}건")
