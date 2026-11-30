@@ -1,6 +1,10 @@
 import os
+import random
 import sys
+import time
+from datetime import datetime
 from pathlib import Path
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -26,6 +30,7 @@ def resolve_data_file(filename: str) -> Path:
 
 	return app_dir / filename
 
+
 def load_dns_dataframe() -> pd.DataFrame:
 	alerts_path = resolve_data_file("dns_alerts.csv")
 	logs_path = resolve_data_file("dns_logs.csv")
@@ -45,6 +50,48 @@ menu = st.sidebar.radio(
 	["실시간 트래픽 모니터링", "악성 도메인 차단 목록", "시스템 로그 분석"]
 )
 
+st.sidebar.divider()
+st.sidebar.subheader("⏱️ 실시간 로그 시뮬레이션")
+
+auto_refresh = st.sidebar.checkbox("자동 새로고침 활성화", value=False)
+refresh_interval = st.sidebar.slider("갱신 주기 (초)", min_value=2, max_value=15, value=5)
+simulate_once = st.sidebar.button("실시간 로그 1건 시뮬레이션 추가")
+
+if simulate_once:
+	dns_target = resolve_data_file("dns_alerts.csv") if resolve_data_file("dns_alerts.csv").exists() else resolve_data_file("dns_logs.csv")
+	if dns_target.exists():
+		cur_df = pd.read_csv(dns_target)
+		now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+		sample_candidates = [
+			("check-update-security.test", "A", "NXDOMAIN", 1, "SUSPICIOUS_TLD"),
+			("auth-token-sync-99x.example.invalid", "TXT", "NXDOMAIN", 1, "HIGH_ENTROPY"),
+			("portal.local-service.lan", "A", "NOERROR", 0, "NONE"),
+		]
+		q_name, q_type, r_code, susp, reason = random.choice(sample_candidates)
+
+		new_row = {col: "" for col in cur_df.columns}
+		if "timestamp" in new_row:
+			new_row["timestamp"] = now_str
+		elif "ts" in new_row:
+			new_row["ts"] = now_str
+		if "query_name" in new_row:
+			new_row["query_name"] = q_name
+		if "query_type" in new_row:
+			new_row["query_type"] = q_type
+		if "response_code" in new_row:
+			new_row["response_code"] = r_code
+		elif "rcode" in new_row:
+			new_row["rcode"] = r_code
+		if "suspicious" in new_row:
+			new_row["suspicious"] = susp
+		if "reasons" in new_row:
+			new_row["reasons"] = reason
+
+		updated_df = pd.concat([cur_df, pd.DataFrame([new_row])], ignore_index=True)
+		updated_df.to_csv(dns_target, index=False)
+		st.sidebar.success(f"로그 추가 완료 ({q_name})")
+		st.rerun()
+
 # 실시간 트래픽 모니터링
 if menu == "실시간 트래픽 모니터링":
 	st.title("지역 네트워크 악성 도메인 및 트래픽 실시간 탐지 대시보드")
@@ -59,7 +106,7 @@ if menu == "실시간 트래픽 모니터링":
 		noerror_count = len(dns_df[dns_df['response_code'] == 'NOERROR']) if 'response_code' in dns_df.columns else 0
 
 		if 'suspicious' in dns_df.columns:
-			alert_count = len(dns_df[dns_df['suspicious'] == True])
+			alert_count = len(dns_df[dns_df['suspicious'].isin([1, True, '1', 'True'])])
 		else:
 			alert_count = 0
 
@@ -79,7 +126,7 @@ if menu == "실시간 트래픽 모니터링":
 		with filter_col1:
 			search_domain = st.text_input("도메인 이름(query_name) 검색", "")
 		with filter_col2:
-			response_options = ["전체"] + list(dns_df['response_code'].unique()) if 'response_code' in dns_df.columns else ["전체"]
+			response_options = ["전체"] + list(dns_df['response_code'].dropna().unique()) if 'response_code' in dns_df.columns else ["전체"]
 			selected_response = st.selectbox("응답 코드 필터", response_options)
 
 		filtered_dns_df = dns_df.copy()
@@ -100,8 +147,6 @@ if menu == "실시간 트래픽 모니터링":
 		with right_col:
 			st.subheader("응답 코드 분포 차트")
 			if 'response_code' in dns_df.columns:
-				import altair as alt
-
 				response_counts = dns_df['response_code'].value_counts().reset_index()
 				response_counts.columns = ['response_code', 'count']
 
@@ -127,8 +172,8 @@ elif menu == "악성 도메인 차단 목록":
 			flow_df = pd.read_csv(flow_path)
 
 			total_flows = len(flow_df)
-			tcp_count = len(flow_df[flow_df['protocol'] == 'TCP']) if 'protocol' in flow_df.columns else 0
-			udp_count = len(flow_df[flow_df['protocol'] == 'UDP']) if 'protocol' in flow_df.columns else 0
+			tcp_count = len(flow_df[flow_df['proto'].astype(str).str.upper() == 'TCP']) if 'proto' in flow_df.columns else 0
+			udp_count = len(flow_df[flow_df['proto'].astype(str).str.upper() == 'UDP']) if 'proto' in flow_df.columns else 0
 
 			st.subheader("트래픽 흐름 요약")
 			col1, col2, col3 = st.columns(3)
@@ -139,12 +184,12 @@ elif menu == "악성 도메인 차단 목록":
 			st.divider()
 
 			st.subheader("네트워크 플로우 필터링")
-			proto_options = ["전체"] + list(flow_df['protocol'].unique()) if 'protocol' in flow_df.columns else ["전체"]
+			proto_options = ["전체"] + list(flow_df['proto'].dropna().unique()) if 'proto' in flow_df.columns else ["전체"]
 			selected_proto = st.selectbox("프로토콜 필터", proto_options)
 
 			filtered_flow_df = flow_df.copy()
-			if selected_proto != "전체" and 'protocol' in filtered_flow_df.columns:
-				filtered_flow_df = filtered_flow_df[filtered_flow_df['protocol'] == selected_proto]
+			if selected_proto != "전체" and 'proto' in filtered_flow_df.columns:
+				filtered_flow_df = filtered_flow_df[filtered_flow_df['proto'] == selected_proto]
 
 			st.divider()
 
@@ -157,14 +202,12 @@ elif menu == "악성 도메인 차단 목록":
 
 			with right_col:
 				st.subheader("프로토콜별 트래픽 분포 차트")
-				if 'protocol' in flow_df.columns:
-					import altair as alt
-
-					protocol_counts = flow_df['protocol'].value_counts().reset_index()
-					protocol_counts.columns = ['protocol', 'count']
+				if 'proto' in flow_df.columns:
+					protocol_counts = flow_df['proto'].value_counts().reset_index()
+					protocol_counts.columns = ['proto', 'count']
 
 					chart = alt.Chart(protocol_counts).mark_bar(size=40).encode(
-						x=alt.X('protocol:N', axis=alt.Axis(labelAngle=0), title='프로토콜'),
+						x=alt.X('proto:N', axis=alt.Axis(labelAngle=0), title='프로토콜'),
 						y=alt.Y('count:Q', title='건수')
 					).properties(height=280)
 
@@ -183,7 +226,7 @@ elif menu == "시스템 로그 분석":
 	analysis_df = load_dns_dataframe()
 
 	if not analysis_df.empty and 'suspicious' in analysis_df.columns:
-		alert_df = analysis_df[analysis_df['suspicious'] == True]
+		alert_df = analysis_df[analysis_df['suspicious'].isin([1, True, '1', 'True'])]
 		total_alerts = len(alert_df)
 		total_logs = len(analysis_df)
 		alert_rate = (total_alerts / total_logs) * 100 if total_logs > 0 else 0
@@ -208,10 +251,10 @@ elif menu == "시스템 로그 분석":
 
 		with right_report:
 			st.subheader("탐지 사유 분석")
-			if total_alerts > 0 and 'reasons' in alert_df.columns:
-				import altair as alt
-
-				reason_counts = alert_df['reasons'].value_counts().reset_index()
+			reason_series = alert_df['reasons'].dropna().astype(str).str.strip() if (total_alerts > 0 and 'reasons' in alert_df.columns) else pd.Series(dtype=str)
+			reason_series = reason_series[~reason_series.isin(["", "NONE", "None", "nan"])]
+			if total_alerts > 0 and not reason_series.empty:
+				reason_counts = reason_series.value_counts().reset_index()
 				reason_counts.columns = ['reason', 'count']
 
 				chart = alt.Chart(reason_counts).mark_bar(size=50).encode(
@@ -225,3 +268,7 @@ elif menu == "시스템 로그 분석":
 
 	else:
 		st.warning("탐지 결과 파일이 존재하지 않거나, 'suspicious' 컬럼을 찾을 수 없습니다. 스크립트를 먼저 실행해 주세요.")
+
+if auto_refresh:
+	time.sleep(refresh_interval)
+	st.rerun()
